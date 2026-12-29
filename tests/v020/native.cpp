@@ -174,8 +174,10 @@ int wmain(int argc,wchar_t** argv){
     assert(!start<synthetic>(&h,argv[4],argv[3])); // structurally intact, wrong bytes
     HANDLE denied=CreateFileW(argv[1],GENERIC_READ,0,nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr);
     assert(denied!=INVALID_HANDLE_VALUE && !test());CloseHandle(denied);
-    U ids[4]{};assert(database(argv[3],ids));
-    assert(ids[0]==0x33524a0 && ids[1]==0x3352c90 && ids[2]==0x33530b0 && ids[3]==0x33528a0);
+    if(wcscmp(argv[3],L"-")!=0){
+        U ids[4]{};assert(database(argv[3],ids));
+        assert(ids[0]==0x33524a0 && ids[1]==0x3352c90 && ids[2]==0x33530b0 && ids[3]==0x33528a0);
+    }
     assert(!registrations && test() && test() && registrations==1);
     // A lost log sink must not change admission or duplicate registration.
     wcscpy_s(logPath,L"missing-folder\\synthetic.log");

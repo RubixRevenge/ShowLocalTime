@@ -37,6 +37,16 @@ int wmain(int argc,wchar_t** argv){
     CHECK(FreeLibrary(mod));
     puts("PASS packaged PE mapping, loaded descriptor, exports and unload; no SFSE entry call");
     U targets[4]{};
+    if(wcscmp(argv[2],L"-")==0){
+        // A full-length synthetic database must still fail the product hash check.
+        std::vector<BYTE> invalid(5099968,0);
+        FILE* file=nullptr;
+        CHECK(!_wfopen_s(&file,L"invalid.fixture",L"wb"));
+        CHECK(fwrite(invalid.data(),1,invalid.size(),file)==invalid.size());
+        CHECK(!fclose(file) && !database(L"invalid.fixture",targets));
+        puts("PASS invalid full-length database rejected (offline)");
+        return 0;
+    }
     CHECK(database(argv[2],targets));
     FILE* f=nullptr;CHECK(!_wfopen_s(&f,argv[2],L"rb"));
     std::vector<BYTE> data(5099968);

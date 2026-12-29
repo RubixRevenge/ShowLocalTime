@@ -16,10 +16,12 @@
     <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="$(ProjectDir)ShowLocalTime.local.props" Condition="Exists('$(ProjectDir)ShowLocalTime.local.props')" />
   <PropertyGroup>
-    <OutDir>F:\EngineeringWorkspace\ProductionTransition\outputs\ShowLocalTime\</OutDir>
-    <IntDir>F:\EngineeringWorkspace\ProductionTransition\outputs\ShowLocalTime\vs\$(ProjectName)\$(Configuration)\</IntDir>
-    <NMakeBuildCommandLine>powershell.exe -NoProfile -NonInteractive -File "$(ProjectDir)Build.ps1" -TestsOnly</NMakeBuildCommandLine>
+    <SLT_OUTPUT_ROOT Condition="'$(SLT_OUTPUT_ROOT)'==''">$(ProjectDir)build</SLT_OUTPUT_ROOT>
+    <OutDir>$(SLT_OUTPUT_ROOT)\</OutDir>
+    <IntDir>$(SLT_OUTPUT_ROOT)\vs\$(ProjectName)\$(Configuration)\</IntDir>
+    <NMakeBuildCommandLine>powershell.exe -NoProfile -NonInteractive -File "$(ProjectDir)Build.ps1" -OutputRoot "$(SLT_OUTPUT_ROOT)" -TestsOnly</NMakeBuildCommandLine>
     <NMakeReBuildCommandLine>$(NMakeBuildCommandLine)</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>echo Preserving all versioned engineering evidence.</NMakeCleanCommandLine>
     <NMakePreprocessorDefinitions>_WIN64;UNICODE;_UNICODE</NMakePreprocessorDefinitions>
@@ -33,6 +35,7 @@
     <None Include="tests/v020/vector_checks.py" />
     <None Include="tests/v020/viewport.py" />
     <None Include="tests/v020/native.cpp" />
+    <None Include="tests/verify_portability.py" />
     <None Include="tests/extra.cpp" />
     <None Include="tests/movie.py" />
     <None Include="tests/verify.py" />

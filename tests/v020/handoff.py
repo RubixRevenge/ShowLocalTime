@@ -165,7 +165,8 @@ def full_day(vm):
 
 
 def run():
-    movie,ini,exe,db=map(lambda x:Path(x).resolve(),sys.argv[1:])
+    movie,ini,exe=map(lambda x:Path(x).resolve(),sys.argv[1:4])
+    db="-" if sys.argv[4]=="-" else Path(sys.argv[4]).resolve()
     blob=movie.read_bytes()
     # Same length and header, distinct payload. Never executed.
     altered=Path("wrong-hash.fixture").resolve()
@@ -178,7 +179,7 @@ def run():
     assert "PASS native host" in result.stdout and markers.keys()=={"LOADER","OPTIONS"}
     log=Path("synthetic.log").read_text(encoding="ascii")
     for message in ("SFSE host","Missing SFSE menu interface",f"Cannot read Data/Interface/{movie.name}",
-                    "Clock SWF invalid","Address Library unreadable","Menu callback registered",
+                    "Clock SWF invalid","Cannot open Address Library","Address Library unreadable","Menu callback registered",
                     "SWF complete","SWF ioError","SWF securityError","load failed; removed",
                     "load failed; removal unconfirmed","Existing marker","Ambiguous display lookup"):
         assert message in log,message

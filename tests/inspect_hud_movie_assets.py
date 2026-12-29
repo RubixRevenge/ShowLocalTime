@@ -3,8 +3,6 @@ from pathlib import Path
 import hashlib,struct,sys,json,zlib
 from collections import Counter
 
-DATA=Path(r"D:\SteamLibrary\steamapps\common\Starfield\Data")
-ARCHIVE=DATA/"Starfield - Interface.ba2"
 HUD={"interface/hudmenu.swf","interface/hudmenu.gfx","interface/spaceshiphudmenu.swf"}
 EVENTS={"ENTER_FRAME","ADDED_TO_STAGE","REMOVED_FROM_STAGE","enterFrame","addedToStage","removedFromStage","RENDER","FOCUS_OUT","MOUSE_FOCUS_CHANGE"}
 TIME={"Date","getHours","getMinutes","getSeconds","getTime","getUTCHours","hours","minutes","seconds"}
@@ -153,7 +151,9 @@ def inspect(blob):
     return dict(sha256=sha(blob),methods=count,sites=sites,time_refs=timestamps,
                 symbols=sorted(symbols&(TIME|EVENTS)),lifecycle=lifecycle,parents=parents,flags=flags,menu_calls=menu_calls)
 
-def scan():
+def scan(data_dir):
+    DATA=Path(data_dir)
+    ARCHIVE=DATA/"Starfield - Interface.ba2"
     data=ARCHIVE.read_bytes()
     info=dict(archive=sha(data),hud={},references={})
     counts=Counter()
@@ -169,13 +169,6 @@ def scan():
             if names&TIME:info["references"][name]=sorted(names&TIME)
     info["counts"]={s:counts[s] for s in sorted(counts.keys()|TIME)}
     check(HUD<=info["hud"].keys(),"HUD samples")
-    import zipfile
-    path=Path.home()/"Downloads/Clock widget-3710-1-0-1-1695731605.zip"
-    if path.is_file() and sha(path.read_bytes())=="628d4993271f49ad2918725a24204faf7e8cf78abcc5d43533846bdae5b762e7":
-        with zipfile.ZipFile(path) as z:
-            original=inspect(z.read("Data/Interface/DEF_TOLS.swf"))
-        info["historical"]=dict(sha256=original["sha256"],symbols=original["symbols"],
-                                time_refs=original["time_refs"],sites=original["sites"])
     return info
 if __name__=="__main__":
-    print(json.dumps(scan(),indent=2))
+    print(json.dumps(scan(sys.argv[1]),indent=2))
