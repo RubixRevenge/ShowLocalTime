@@ -1,4 +1,4 @@
-// Rubix Clock: Steam 1.16.244 and SFSE 0.2.21 only.
+// ShowLocalTime: Steam 1.16.244 and SFSE 0.2.21 only.
 // The version-specific ABI surface is isolated here. See tests/layout.cpp.
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
@@ -22,42 +22,42 @@ constexpr U game=0x01100F40, sfse=0x00020150;
 #if defined(SCW_100)
 constexpr U version=0x01000000;
 constexpr int localRight=1120, localTop=4;
-#define RC_MOVIE "RubixClock100.swf"
-constexpr auto logFormat=L"%ls\\RubixClock100.log";
-constexpr auto movieFormat=L"%ls\\Data\\Interface\\RubixClock100.swf";
-constexpr auto initText="Rubix Clock 1.0.0 HUD-only initialization";
-#define RC_ID "RC100"
+#define RC_MOVIE "ShowLocalTime100.swf"
+constexpr auto logFormat=L"%ls\\ShowLocalTime100.log";
+constexpr auto movieFormat=L"%ls\\Data\\Interface\\ShowLocalTime100.swf";
+constexpr auto initText="ShowLocalTime 1.0.0 HUD-only initialization";
+#define RC_ID "SLT100"
 #elif defined(SCW_023)
 constexpr U version=0x00020030;
 constexpr int localRight=1120, localTop=4;
-#define RC_MOVIE "RubixClock023.swf"
-constexpr auto logFormat=L"%ls\\RubixClock023.log";
-constexpr auto movieFormat=L"%ls\\Data\\Interface\\RubixClock023.swf";
-constexpr auto initText="Rubix Clock 0.2.3 HUD-only initialization";
+#define RC_MOVIE "ShowLocalTime023.swf"
+constexpr auto logFormat=L"%ls\\ShowLocalTime023.log";
+constexpr auto movieFormat=L"%ls\\Data\\Interface\\ShowLocalTime023.swf";
+constexpr auto initText="ShowLocalTime 0.2.3 HUD-only initialization";
 #define RC_ID "RC023"
 #elif defined(SCW_022)
 constexpr U version=0x00020020;
 constexpr int localRight=1120, localTop=4;
-#define RC_MOVIE "RubixClock022.swf"
-constexpr auto logFormat=L"%ls\\RubixClock022.log";
-constexpr auto movieFormat=L"%ls\\Data\\Interface\\RubixClock022.swf";
-constexpr auto initText="Rubix Clock 0.2.2 HUD-only initialization";
+#define RC_MOVIE "ShowLocalTime022.swf"
+constexpr auto logFormat=L"%ls\\ShowLocalTime022.log";
+constexpr auto movieFormat=L"%ls\\Data\\Interface\\ShowLocalTime022.swf";
+constexpr auto initText="ShowLocalTime 0.2.2 HUD-only initialization";
 #define RC_ID "RC022"
 #elif defined(SCW_021)
 constexpr U version=0x00020010;
 constexpr int localRight=1120, localTop=4;
-#define RC_MOVIE "RubixClock021.swf"
-constexpr auto logFormat=L"%ls\\RubixClock021.log";
-constexpr auto movieFormat=L"%ls\\Data\\Interface\\RubixClock021.swf";
-constexpr auto initText="Rubix Clock 0.2.1 HUD-only initialization";
+#define RC_MOVIE "ShowLocalTime021.swf"
+constexpr auto logFormat=L"%ls\\ShowLocalTime021.log";
+constexpr auto movieFormat=L"%ls\\Data\\Interface\\ShowLocalTime021.swf";
+constexpr auto initText="ShowLocalTime 0.2.1 HUD-only initialization";
 #define RC_ID "RC021"
 #else
 constexpr U version=0x00020000;
 constexpr int localRight=0, localTop=0;
-#define RC_MOVIE "RubixClock020.swf"
-constexpr auto logFormat=L"%ls\\RubixClock020.log";
-constexpr auto movieFormat=L"%ls\\Data\\Interface\\RubixClock020.swf";
-constexpr auto initText="Rubix Clock 0.2.0 HUD-only initialization";
+#define RC_MOVIE "ShowLocalTime020.swf"
+constexpr auto logFormat=L"%ls\\ShowLocalTime020.log";
+constexpr auto movieFormat=L"%ls\\Data\\Interface\\ShowLocalTime020.swf";
+constexpr auto initText="ShowLocalTime 0.2.0 HUD-only initialization";
 #define RC_ID "RC020"
 #endif
 struct Descriptor {
@@ -118,7 +118,7 @@ bool paths(wchar_t* asset,wchar_t* db) {
     if(!n || n>=900) return false;
     auto last=wcsrchr(base,L'\\'); if(!last) return false;
     *last=0;
-    swprintf_s(ini,L"%ls\\Data\\SFSE\\Plugins\\RubixClock.ini",base);
+    swprintf_s(ini,L"%ls\\Data\\SFSE\\Plugins\\ShowLocalTime.ini",base);
     swprintf_s(asset,1024,movieFormat,base);
     swprintf_s(db,1024,L"%ls\\Data\\SFSE\\Plugins\\versionlib-1-16-244-0.bin",base);
     return true;
@@ -164,13 +164,13 @@ void settings() {
     if(!legacy) {
         const int dx=number(L"Clock",L"XOffset",0,-8192,8192);
         const int dy=number(L"Clock",L"YOffset",0,-8192,8192);
-        sprintf_s(cfg.marker,"RubixClock|%d|%d|%d|segments|%d|%s|%d|%d",
+        sprintf_s(cfg.marker,"ShowLocalTime|%d|%d|%d|segments|%d|%s|%d|%d",
                   cfg.twelve,cfg.seconds,cfg.size,cfg.solid,code,dx,dy);
     } else
 #endif
     {
         // The six-field marker preserves absolute placement for earlier INIs.
-        sprintf_s(cfg.marker,"RubixClock|%d|%d|%d|segments|%d",cfg.twelve,cfg.seconds,cfg.size,cfg.solid);
+        sprintf_s(cfg.marker,"ShowLocalTime|%d|%d|%d|segments|%d",cfg.twelve,cfg.seconds,cfg.size,cfg.solid);
     }
 #else
     wchar_t font[80]{};
@@ -179,7 +179,7 @@ void settings() {
     for(U i=0;i<n;i++) valid=valid && font[i]>=32 && font[i]<=126 && font[i]!=L'|';
     if(valid){for(U i=0;i<=n;i++)cfg.font[i]=char(font[i]);}
     else log("Invalid font; default used");
-    sprintf_s(cfg.marker,"RubixClock|%d|%d|%d|%s|%d",cfg.twelve,cfg.seconds,cfg.size,cfg.font,cfg.solid);
+    sprintf_s(cfg.marker,"ShowLocalTime|%d|%d|%d|%s|%d",cfg.twelve,cfg.seconds,cfg.size,cfg.font,cfg.solid);
 #endif
     log(cfg.marker);
 }
@@ -371,7 +371,7 @@ bool start(const Host* h,const wchar_t* asset,const wchar_t* db) {
 }
 #ifndef RC_TEST
 extern "C" __declspec(dllexport) constinit const rc::Descriptor SFSEPlugin_Version{
-    1,rc::version,"RubixClock","Rubix Engineering",4,0,{rc::game},rc::sfse,{0,0}
+    1,rc::version,"ShowLocalTime","Rubix Engineering",4,0,{rc::game},rc::sfse,{0,0}
 };
 extern "C" __declspec(dllexport) bool SFSEPlugin_Load(const rc::Host* h) {
     wchar_t asset[1024]{},db[1024]{};

@@ -13,33 +13,33 @@ int registrations=0,acquired=0,released=0,attached=0,loads=0,listeners=0;
 std::string fault,menuName="HUDMenu",loaderName;
 int loader,info,parent,request;
 #if defined(SCW_100)
-constexpr auto movieFile="RubixClock100.swf";
+constexpr auto movieFile="ShowLocalTime100.swf";
 constexpr int anchor=1120, topEdge=4;
 #elif defined(SCW_023)
-constexpr auto movieFile="RubixClock023.swf";
+constexpr auto movieFile="ShowLocalTime023.swf";
 constexpr int anchor=1120, topEdge=4;
 #elif defined(SCW_022)
-constexpr auto movieFile="RubixClock022.swf";
+constexpr auto movieFile="ShowLocalTime022.swf";
 constexpr int anchor=1120, topEdge=4;
 #elif defined(SCW_021)
-constexpr auto movieFile="RubixClock021.swf";
+constexpr auto movieFile="ShowLocalTime021.swf";
 constexpr int anchor=1120, topEdge=4;
 #else
-constexpr auto movieFile="RubixClock020.swf";
+constexpr auto movieFile="ShowLocalTime020.swf";
 constexpr int anchor=0, topEdge=0;
 #endif
 #ifdef SCW_100
-constexpr auto expectedMarker="RubixClock|0|0|24|segments|0|TR|0|0";
-constexpr auto customMarker="RubixClock|1|1|37|segments|1";
+constexpr auto expectedMarker="ShowLocalTime|0|0|24|segments|0|TR|0|0";
+constexpr auto customMarker="ShowLocalTime|1|1|37|segments|1";
 #elif defined(SCW_023)
-constexpr auto expectedMarker="RubixClock|0|0|36|segments|0|TR|0|0";
-constexpr auto customMarker="RubixClock|1|1|37|segments|1";
+constexpr auto expectedMarker="ShowLocalTime|0|0|36|segments|0|TR|0|0";
+constexpr auto customMarker="ShowLocalTime|1|1|37|segments|1";
 #elif defined(SCW_022)
-constexpr auto expectedMarker="RubixClock|0|0|36|segments|0";
-constexpr auto customMarker="RubixClock|1|1|37|segments|1";
+constexpr auto expectedMarker="ShowLocalTime|0|0|36|segments|0";
+constexpr auto customMarker="ShowLocalTime|1|1|37|segments|1";
 #else
-constexpr auto expectedMarker="RubixClock|0|0|48|$MAIN_Font_Bold|0";
-constexpr auto customMarker="RubixClock|1|1|37|My Font|1";
+constexpr auto expectedMarker="ShowLocalTime|0|0|48|$MAIN_Font_Bold|0";
+constexpr auto customMarker="ShowLocalTime|1|1|37|My Font|1";
 #endif
 bool omitMenus=false, rollbackFault=false;
 int calls=0;
@@ -108,7 +108,7 @@ int wmain(int argc,wchar_t** argv){
     wcscpy_s(ini,missing);settings();
 #ifdef RC_CORNERS
     // The binary fallback stays at 36 when there is no INI.
-    assert(!strcmp(cfg.marker,"RubixClock|0|0|36|segments|0|TR|0|0") && enabled("HUDMenu"));
+    assert(!strcmp(cfg.marker,"ShowLocalTime|0|0|36|segments|0|TR|0|0") && enabled("HUDMenu"));
 #else
     assert(cfg.x==1840 && cfg.y==72 && cfg.size==48 && !cfg.twelve && !cfg.seconds && enabled("HUDMenu"));
 #endif
@@ -136,7 +136,7 @@ int wmain(int argc,wchar_t** argv){
     assert(WritePrivateProfileStringW(L"Clock",L"SolidBackground",L"2",ini));
     settings();assert(cfg.size==48 && !cfg.twelve && !cfg.solid);
 #if defined(SCW_022) || defined(RC_CORNERS)
-    assert(!strcmp(cfg.marker,"RubixClock|0|1|48|segments|0"));
+    assert(!strcmp(cfg.marker,"ShowLocalTime|0|1|48|segments|0"));
 #else
     assert(!strcmp(cfg.font,"$MAIN_Font_Bold"));
 #endif
@@ -149,12 +149,12 @@ int wmain(int argc,wchar_t** argv){
                    std::pair{L"BottomLeft","BL"},std::pair{L"bottomRIGHT","BR"}}){
         write(L"Corner",pair.first);settings();
         assert(cfg.x==1884 && cfg.y==36 && cfg.size==36);
-        assert(cfg.marker==std::string("RubixClock|0|1|36|segments|0|")+pair.second+"|-24|12");
+        assert(cfg.marker==std::string("ShowLocalTime|0|1|36|segments|0|")+pair.second+"|-24|12");
     }
     write(L"Corner",L"Middle");write(L"XOffset",L"3px");write(L"YOffset",L"8193");settings();
-    assert(!strcmp(cfg.marker,"RubixClock|0|1|36|segments|0|TR|0|0"));
+    assert(!strcmp(cfg.marker,"ShowLocalTime|0|1|36|segments|0|TR|0|0"));
     write(L"Size",L"96");write(L"XOffset",L"8192");write(L"YOffset",L"-8192");settings();
-    assert(!strcmp(cfg.marker,"RubixClock|0|1|96|segments|0|TR|8192|-8192"));
+    assert(!strcmp(cfg.marker,"ShowLocalTime|0|1|96|segments|0|TR|8192|-8192"));
     puts("PASS corner settings, signed offsets, bounds, defaults and legacy X/Y");
 #endif
     wcscpy_s(ini,argv[2]);

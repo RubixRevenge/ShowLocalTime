@@ -1,7 +1,15 @@
 # ShowLocalTime
 
-The solution builds Rubix Clock 1.0.0. Its SFSE identity, installed filenames and INI settings remain unchanged.
+ShowLocalTime 1.0.0 displays PC local time in the HUD. SFSE registers the plugin as ShowLocalTime. The author is Rubix Engineering.
+
+## Switching from Rubix Clock
+
+Close Starfield and disable the old mod before deploying this one. The two DLLs have distinct filenames and could both load. Keep a copy of any custom settings and transfer the values to ShowLocalTime.ini. The setting names and defaults are unchanged. The new plugin does not read the old INI.
+
+The package contains Data/SFSE/Plugins/ShowLocalTime.dll, Data/SFSE/Plugins/ShowLocalTime.ini and Data/Interface/ShowLocalTime100.swf. Keep all three together. The diagnostic log is ShowLocalTime100.log.
+
+## Build and verify
 
 Build ShowLocalTime.slnx with VS 2026 x64 and the workstation C++ development profile, Python, 7-Zip and the pinned Steam 1.16.244 / SFSE 0.2.21 / Address Library installation checked by Build.ps1. Tests builds and checks the staged payload without packaging. Release verifies the extracted archive too. Find each build under F:/EngineeringWorkspace/ProductionTransition/outputs/ShowLocalTime. Neither command deploys.
 
-Edit src/v020/RubixClock100.ini for release defaults. The package uses RubixClock.ini. The movie samples PC local time and draws outlined digits. Offline checks cannot establish in-game visibility.
+Edit src/v020/ShowLocalTime100.ini for release defaults. The package uses ShowLocalTime.ini. The movie samples PC local time and draws outlined digits. Offline checks cannot establish in-game visibility.

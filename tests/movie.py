@@ -15,7 +15,7 @@ while p<len(movie):
     tags.append((h>>6,movie[p:p+n]));p+=n
 vector=modern and len(tags)==5
 assert p==len(movie) and [a for a,b in tags]==([69,82,76,32,26,32,26,1,0] if modern and not vector else [69,82,76,1,0])
-assert tags[0][1]==bytes([8,0,0,0]) and tags[2][1]==b'\x01\0\0\0RubixClock\0'
+assert tags[0][1]==bytes([8,0,0,0]) and tags[2][1]==b'\x01\0\0\0ShowLocalTime\0'
 abc=tags[1][1][5:]
 class Reader:
     def __init__(self,b):self.b=b;self.i=0
@@ -48,7 +48,7 @@ for i in range(u()):
     assert names[u()]==('String' if i==6 else 'void')
     assert all(u()==0 for _ in range(n+2))
 assert params==[0,0,0,1,1,1,5]+([1,4,4,6] if vector else [])+([1] if corners else [])
-assert u()==0 and u()==1 and names[u()]=='RubixClock' and names[u()]==('flash.display.MovieClip' if modern else 'flash.display.Sprite')
+assert u()==0 and u()==1 and names[u()]=='ShowLocalTime' and names[u()]==('flash.display.MovieClip' if modern else 'flash.display.Sprite')
 trait_count=13 if corners else 12 if vector else 8 if modern else 7
 assert [u(),u(),u(),u()]==[1,0,2,trait_count]
 fields={};methods={}
@@ -56,7 +56,7 @@ for i in range(trait_count):
     key=names[u()];kind=u();slot=u()
     if kind==0:assert u()==0 and u()==0;fields[key]=None
     else:assert kind==1;methods[key]=u()
-assert [u(),u(),u(),u(),u()]==[1,0,1,0,1] and names[u()]=='RubixClock'
+assert [u(),u(),u(),u(),u()]==[1,0,1,0,1] and names[u()]=='ShowLocalTime'
 assert [u(),u(),u(),u()]==[4,1,0,len(params)]
 bodies=[]
 for i in range(len(params)):
@@ -99,7 +99,7 @@ def run(obj,i,*args):
         elif op==0x1d:scope.pop()
         elif op==0x65:push(scope[v])
         elif op==0x60:push(v)
-        elif op==0x58:assert pop()==scope[-1]==('flash.display.MovieClip' if modern else 'flash.display.Sprite');push('RubixClock')
+        elif op==0x58:assert pop()==scope[-1]==('flash.display.MovieClip' if modern else 'flash.display.Sprite');push('ShowLocalTime')
         elif op==0x49:assert v==0 and pop() is obj
         elif op==0x42:
             a=arguments(v);cls=pop()
@@ -199,7 +199,7 @@ if not vector:
     count=0
     for twelve in [0,1]:
      for seconds in [0,1]:
-        obj=Node(fields,stage=None,loaderInfo={'loader':{'name':f'RubixClock|{twelve}|{seconds}|24|$MAIN_Font_Bold'}})
+        obj=Node(fields,stage=None,loaderInfo={'loader':{'name':f'ShowLocalTime|{twelve}|{seconds}|24|$MAIN_Font_Bold'}})
         run(obj,2)
         # Model the stage property as well as its notification.
         obj['stage']=True
@@ -221,7 +221,7 @@ if not vector:
         obj['stage']=True
         run(obj,obj['addedToStage'],None);assert active(obj) and len(obj['children'])==1
         assert label['text'].startswith('12:00' if twelve else '00:00')
-    obj=Node(fields,stage=True,loaderInfo={'loader':{'name':'RubixClock|1|1|37|My Font'}})
+    obj=Node(fields,stage=True,loaderInfo={'loader':{'name':'ShowLocalTime|1|1|37|My Font'}})
     now=23,59,59
     run(obj,2)
     assert obj['rcLabel']['text']=='11:59:59 PM' and obj['rcLabel']['defaultTextFormat']==('My Font',37,16777215,True)

@@ -50,13 +50,13 @@ def emit(work):
     blob=movie.read_bytes()
     facts=assets.inspect(blob)
     require(b"timer" not in blob.lower(),"timer reference")
-    require(facts["time_refs"]==[["RubixClock.rcTick",name] for name in
+    require(facts["time_refs"]==[["ShowLocalTime.rcTick",name] for name in
                                  ("Date","getHours","getMinutes","getSeconds")],"time scan control")
     require(facts["sites"]==[
-        ["RubixClock.<init>","addEventListener","addedToStage","rcStart"],
-        ["RubixClock.<init>","addEventListener","removedFromStage","rcStop"],
-        ["RubixClock.rcStart","addEventListener","enterFrame","rcTick"],
-        ["RubixClock.rcStop","removeEventListener","enterFrame","rcTick"]],"listener control")
+        ["ShowLocalTime.<init>","addEventListener","addedToStage","rcStart"],
+        ["ShowLocalTime.<init>","addEventListener","removedFromStage","rcStop"],
+        ["ShowLocalTime.rcStart","addEventListener","enterFrame","rcTick"],
+        ["ShowLocalTime.rcStop","removeEventListener","enterFrame","rcTick"]],"listener control")
     return movie,facts
 
 
@@ -86,7 +86,7 @@ def compare(vm,rows,mode):
 
 def new_clock(vm,mode,seconds):
     vm["now"]=stamp(seconds)
-    marker=f"RubixClock|{mode&1}|{mode>>1}|48|$MAIN_Font_Bold"
+    marker=f"ShowLocalTime|{mode&1}|{mode>>1}|48|$MAIN_Font_Bold"
     obj=vm["Node"](vm["fields"],stage=True,loaderInfo={"loader":{"name":marker}})
     vm["run"](obj,2)
     require(obj["rcLabel"]["text"]==e.format_time(seconds,mode),"initial stage")

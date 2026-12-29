@@ -1,4 +1,4 @@
-"""Rubix Clock 0.2.x. Emit one AVM2 movie with no game assets as input."""
+"""ShowLocalTime 1.0.0. Emit one AVM2 movie with no game assets as input."""
 from pathlib import Path
 from struct import pack
 import sys
@@ -55,7 +55,7 @@ class Code:
     def begin(self): self.local();self.emit(0x30)
     def ret(self): self.emit(0x47)
 
-doc='RubixClock'
+doc='ShowLocalTime'
 sprite='flash.display.Sprite'
 ancestors=['Object','flash.events.EventDispatcher','flash.display.DisplayObject',
            'flash.display.InteractiveObject','flash.display.DisplayObjectContainer',sprite]
@@ -89,7 +89,7 @@ a.local(2);a.jump(0x12,missing)
 a.local(2);a.get('name');a.jump(0x12,missing)
 a.local();a.local(2);a.get('name');a.text('|')
 a.call('split',1);a.put('rcOptions')
-a.option(0);a.text('RubixClock');a.emit(0xac);a.jump(0x12,missing)
+a.option(0);a.text('ShowLocalTime');a.emit(0xac);a.jump(0x12,missing)
 if modern:
     a.prop('rcOptions');a.get('length');a.integer(6 if vector else 5);a.jump(0x15,missing)
     if vector:
@@ -99,7 +99,7 @@ if modern:
     a.integer(96);a.option(3);a.emit(0x73);a.jump(0x15,missing)
     a.jump(0x10,'create')
     a.label(missing)
-    a.local();a.new('Array',lambda:a.text('RubixClock'),lambda:a.text('0'),
+    a.local();a.new('Array',lambda:a.text('ShowLocalTime'),lambda:a.text('0'),
                     lambda:a.text('0'),lambda:a.text('36' if corners else '48'),
                     lambda:a.text('segments' if vector else '$MAIN_Font_Bold'),lambda:a.text('0'))
     a.put('rcOptions')

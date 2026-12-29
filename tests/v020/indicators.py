@@ -66,8 +66,8 @@ def check_defaults(vm,markers):
     def frame(obj):
         run(obj,obj["enterFrame"],None)
     invalid=[None,{"loader":None}]+[{"loader":{"name":name}} for name in
-             (None,"","foreign","RubixClock","RubixClock|1|0|48|",
-              "RubixClock|1|0|invalid|Font","RubixClock|1|0|7|Font","RubixClock|1|0|97|Font")]
+             (None,"","foreign","ShowLocalTime","ShowLocalTime|1|0|48|",
+              "ShowLocalTime|1|0|invalid|Font","ShowLocalTime|1|0|7|Font","ShowLocalTime|1|0|97|Font")]
     for info in invalid:
         vm["now"]=(23,59,45)
         obj=Node(vm["fields"],stage=True,loaderInfo=info)

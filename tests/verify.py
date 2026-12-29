@@ -6,6 +6,12 @@ assert sys.argv[3:] in ([],["020"],["021"],["022"],["023"],["100"])
 candidate=sys.argv[3] if len(sys.argv)==4 else None
 dll,pdb=map(Path,sys.argv[1:3])
 b=dll.read_bytes()
+if candidate=="100":
+    assert dll.name=="ShowLocalTime.dll" and pdb.name=="ShowLocalTime.pdb", "Wrong release filenames"
+    assert r"\Data\SFSE\Plugins\ShowLocalTime.ini".encode("utf-16-le") in b, "Wrong INI lookup"
+    assert r"\Data\Interface\ShowLocalTime100.swf".encode("utf-16-le") in b, "Wrong HUD path"
+    for old in ("RubixClock","Rubix Clock"):
+        assert old.encode() not in b and old.encode("utf-16-le") not in b, "Stale product identity"
 def d(p):return struct.unpack_from('<I',b,p)[0]
 def h(p):return struct.unpack_from('<H',b,p)[0]
 pe=d(60);opt=pe+24
@@ -23,7 +29,7 @@ assert len(cv)==1
 off=cv[0]
 assert b[off:off+4]==b'RSDS'
 guid=b[off+4:off+20];age=d(off+20)
-assert b[off+24:].split(b'\0')[0]==b'RubixClock.pdb'
+assert b[off+24:].split(b'\0')[0]==b'ShowLocalTime.pdb'
 p=pdb.read_bytes()
 assert p.startswith(b'Microsoft C/C++ MSF 7.00')
 block,_,count,size,_,table=struct.unpack_from('<6I',p,32)
@@ -46,28 +52,28 @@ for i in range(d(exp+24)):
     idx=h(raw(d(exp+36))+2*i)
     exports[name]=d(raw(d(exp+28))+4*idx)
 if candidate:
-    assert f'RubixClock{candidate}.swf'.encode() in b and b'flash.display.Loader' in b and b'flash.net.URLRequest' in b
+    assert f'ShowLocalTime{candidate}.swf'.encode() in b and b'flash.display.Loader' in b and b'flash.net.URLRequest' in b
     if candidate=="100":
-        assert b"RC100/" in b and b"Rubix Clock 1.0.0 HUD-only initialization" in b
-        assert b"$MAIN_Font" not in b and b"RubixClock023.swf" not in b
-        assert "RubixClock100.log".encode("utf-16-le") in b
+        assert b"SLT100/" in b and b"ShowLocalTime 1.0.0 HUD-only initialization" in b
+        assert b"$MAIN_Font" not in b and b"ShowLocalTime023.swf" not in b
+        assert "ShowLocalTime100.log".encode("utf-16-le") in b
     if candidate=="023":
         assert b"RC023/" in b and b"0.2.3 HUD-only" in b
-        assert b"$MAIN_Font" not in b and b"RubixClock022.swf" not in b
+        assert b"$MAIN_Font" not in b and b"ShowLocalTime022.swf" not in b
     if candidate=="022":
         assert b"RC022/" in b and b"0.2.2 HUD-only" in b
-        assert b"$MAIN_Font" not in b and b"RubixClock021.swf" not in b
+        assert b"$MAIN_Font" not in b and b"ShowLocalTime021.swf" not in b
     assert b'flash.text.TextField' not in b and b'enterFrame' not in b
 else:
-    assert b'RubixClock.swf' not in b and b'flash.display.Loader' not in b and b'flash.text.TextField' in b
+    assert b'ShowLocalTime.swf' not in b and b'flash.display.Loader' not in b and b'flash.text.TextField' in b
 assert set(exports)=={'SFSEPlugin_Load','SFSEPlugin_Version'}
 ver=raw(exports['SFSEPlugin_Version'])
 assert (d(ver),d(ver+4))==(1,{None:65584,"020":0x20000,"021":0x20010,"022":0x20020,"023":0x20030,"100":0x01000000}[candidate])
-assert b[ver+8:ver+264].split(b'\0')[0]==b'RubixClock'
+assert b[ver+8:ver+264].split(b'\0')[0]==b'ShowLocalTime'
 assert b[ver+264:ver+520].split(b'\0')[0]==b'Rubix Engineering'
 assert struct.unpack_from('<21I',b,ver+520)==(4,0,0x01100f40,*([0]*15),0x20150,0,0)
 print('PASS PE x64, exact SFSE metadata and both exports')
-print(f'SFSEPlugin_Version format {d(ver)}, RubixClock {d(ver+4):08X}')
+print(f'SFSEPlugin_Version format {d(ver)}, ShowLocalTime {d(ver+4):08X}')
 imp=raw(directory(1));imports={}
 while d(imp+12):
     name=c(d(imp+12)).lower()

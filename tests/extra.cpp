@@ -32,7 +32,7 @@ int wmain(int argc,wchar_t** argv){
     auto p=GetProcAddress(mod,"SFSEPlugin_Version");
     const Descriptor* desc=nullptr;
     memcpy(&desc,&p,sizeof(desc));
-    CHECK(desc && desc->version==expectedVersion && strcmp(desc->name,"RubixClock")==0 && desc->minimum==sfse);
+    CHECK(desc && desc->version==expectedVersion && strcmp(desc->name,"ShowLocalTime")==0 && desc->minimum==sfse);
     CHECK(GetProcAddress(mod,"SFSEPlugin_Load"));
     CHECK(FreeLibrary(mod));
     puts("PASS packaged PE mapping, loaded descriptor, exports and unload; no SFSE entry call");

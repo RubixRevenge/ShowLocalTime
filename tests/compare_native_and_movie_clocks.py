@@ -136,7 +136,7 @@ def movie_cases(vm, rows, mode):
             foreign.add(k)
         if op=="attach" and k not in foreign:
             if obj is None:
-                marker=f"RubixClock|{mode&1}|{(mode>>1)&1}|48|$MAIN_Font_Bold"
+                marker=f"ShowLocalTime|{mode&1}|{(mode>>1)&1}|48|$MAIN_Font_Bold"
                 obj=Node(vm["fields"],stage=None,loaderInfo={"loader":{"name":marker}})
                 run(obj,2)
                 objects[k]=obj

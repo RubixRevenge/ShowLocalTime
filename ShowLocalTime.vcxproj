@@ -29,7 +29,7 @@
     <None Include="Build.ps1" />
     <None Include="src\v020\widget.py" />
     <None Include="src\v020\digits.py" />
-    <None Include="src\v020\RubixClock100.ini" />
+    <None Include="src\v020\ShowLocalTime100.ini" />
     <None Include="src\v020\placement.py" />
     <ClCompile Include="src\v020\Clock.cpp" />
   </ItemGroup>

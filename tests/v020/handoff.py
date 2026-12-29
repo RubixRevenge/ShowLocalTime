@@ -186,19 +186,19 @@ def run():
     meta=assets.inspect(blob)
     assert b"timer" not in blob.lower() and b"unload" not in blob.lower()
     assert meta["sites"]==[
-        ["RubixClock.<init>","addEventListener","addedToStage","rcStart"],
-        ["RubixClock.<init>","addEventListener","removedFromStage","rcStop"],
-        ["RubixClock.rcStart","addEventListener","enterFrame","rcTick"],
-        ["RubixClock.rcStop","removeEventListener","enterFrame","rcTick"]]
-    assert meta["time_refs"]==[["RubixClock.rcTick",key] for key in ("Date","getHours","getMinutes","getSeconds")]
+        ["ShowLocalTime.<init>","addEventListener","addedToStage","rcStart"],
+        ["ShowLocalTime.<init>","addEventListener","removedFromStage","rcStop"],
+        ["ShowLocalTime.rcStart","addEventListener","enterFrame","rcTick"],
+        ["ShowLocalTime.rcStop","removeEventListener","enterFrame","rcTick"]]
+    assert meta["time_refs"]==[["ShowLocalTime.rcTick",key] for key in ("Date","getHours","getMinutes","getSeconds")]
     vm=e.decode(movie)
     if vm["vector"]:
         import vector_checks
         if vm["corners"]:
-            assert movie.name in ("RubixClock023.swf","RubixClock100.swf")
+            assert movie.name in ("ShowLocalTime023.swf","ShowLocalTime100.swf")
         else:
-            assert movie.name=="RubixClock022.swf"
-        default_size=24 if movie.name=="RubixClock100.swf" else 36
+            assert movie.name=="ShowLocalTime022.swf"
+        default_size=24 if movie.name=="ShowLocalTime100.swf" else 36
         result_native=result.stdout.splitlines()
         if vm["corners"]:
             import corners
@@ -209,7 +209,7 @@ def run():
                       instructions=control_flow(vm),actual_scaleform="unverified")
         Path("handoff.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8",newline="\n")
         return
-    assert movie.name==("RubixClock021.swf" if vm["modern"] else "RubixClock020.swf")
+    assert movie.name==("ShowLocalTime021.swf" if vm["modern"] else "ShowLocalTime020.swf")
     if vm["modern"]:
         indicators.check_timeline(vm)
     sizes=control_flow(vm)

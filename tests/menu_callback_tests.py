@@ -10,7 +10,7 @@ import sys
 
 BASE = Path(__file__).resolve().parents[1]
 SOURCE = BASE / 'src' / 'Clock.cpp'
-INI = BASE / 'src' / 'RubixClock.ini'
+INI = BASE / 'src' / 'ShowLocalTime.ini'
 TEST = BASE / 'tests' / 'menu_callback_host.cpp'
 ARMS = ('bad-api', 'init', 'lost', 'registered', 'entry', 'names', 'missing-root',
         'lookup', 'static', 'reject-listen', 'reject-add', 'bound', 'inert', 'inspect', 'read-text', 'reject-write', 'update')

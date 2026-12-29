@@ -36,11 +36,11 @@ def check(vm,markers,default_size=36):
     count=0
     for (w,h),side,mode,(size,dx,dy) in product(DISPLAYS,("TL","TR","BL","BR"),range(4),
                      [(default_size,0,0),(36,-12,-9),(37,18,11),(8,-8192,8192),(96,8192,-8192)]):
-        marker=f"RubixClock|{mode&1}|{mode>>1}|{size}|segments|0|{side}|{dx}|{dy}"
+        marker=f"ShowLocalTime|{mode&1}|{mode>>1}|{size}|segments|0|{side}|{dx}|{dy}"
         obj=new(marker,host(w,h,13,-9,1.25))
         verify(obj,side,size,mode,dx,dy,w,h,13,-9,1.25)
         count+=1
-    small=new("RubixClock|1|1|96|segments|0|BR|10|-10",host(400,1080))
+    small=new("ShowLocalTime|1|1|96|segments|0|BR|10|-10",host(400,1080))
     verify(small,"BR",96,3,10,-10,400,1080)
     # Default INI, a retained instance, a resize and an equal-time reattach.
     obj=new(markers["LOADER"],host(1920,1080))
@@ -66,7 +66,7 @@ def check(vm,markers,default_size=36):
     invalid=vm["domain"]
     for domain in (None, {"other":True},{"scaleform.gfx.Extensions":{"visibleRect":None}},bad,invalid):
         vm["domain"]=domain
-        obj=new("RubixClock|0|0|36|segments|0|BL|12|9",parent)
+        obj=new("ShowLocalTime|0|0|36|segments|0|BL|12|9",parent)
         verify(obj,"BL",36,0,12,9,1920,1080)
     vm["domain"]=None
     print("PASS",count,"corner layouts, signed axes, clamping, resize on redraw, reattach, missing bounds and legacy coordinates")

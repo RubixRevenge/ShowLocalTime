@@ -71,7 +71,7 @@ def inspect(obj,now,mode,size=48,solid=False):
 def check(vm,markers,default_size=36):
     locale.setlocale(locale.LC_TIME,"C")
     suffix="|TR|0|0" if vm["corners"] else ""
-    assert markers=={"LOADER":f"RubixClock|0|0|{default_size}|segments|0"+suffix,"OPTIONS":"RubixClock|1|1|37|segments|1"}
+    assert markers=={"LOADER":f"ShowLocalTime|0|0|{default_size}|segments|0"+suffix,"OPTIONS":"ShowLocalTime|1|1|37|segments|1"}
     assert [kind for kind,_ in vm["tags"]]==[69,82,76,1,0]
     assert indicators.Bits(vm["movie"][8:]).rect()==[0,1152,0,160]
     for forbidden in (b"TextField",b"GlowFilter",b"TextFormat",b"$MAIN",b"rcMarked",b"addChild"):
@@ -99,7 +99,7 @@ def check(vm,markers,default_size=36):
         vm["run"]=sampled
         for mode in range(4):
             vm["now"]=(23,59,59)
-            obj=new(f"RubixClock|{mode&1}|{mode>>1}|48|segments|0")
+            obj=new(f"ShowLocalTime|{mode&1}|{mode>>1}|48|segments|0")
             paints.clear()
             last=expected(vm["now"],mode)
             for second in range(86400):
@@ -143,7 +143,7 @@ def check(vm,markers,default_size=36):
     for mode in range(4):
         for size in (8,24,36,37,48,96):
             for solid in (0,1):
-                marker=f"RubixClock|{mode&1}|{mode>>1}|{size}|segments|{solid}"
+                marker=f"ShowLocalTime|{mode&1}|{mode>>1}|{size}|segments|{solid}"
                 target=new(marker)
                 prior=target["rcLast"]
                 for sec in [0,1,9,10,59,60,3599,3600,7199,10800,43199,43200,46801,65519,86399,0,3661,0]:
@@ -161,8 +161,8 @@ def check(vm,markers,default_size=36):
     fallback=36 if vm["corners"] else 48
     vm["now"]=(20,27,45)
     for info in [None,{"loader":None}]+[{"loader":{"name":v}} for v in
-            (None,"","other","RubixClock","RubixClock|1|0|48||0","RubixClock|0|0|48|old|0",
-             "RubixClock|1|0|invalid|segments|1","RubixClock|1|0|7|segments|1","RubixClock|1|0|97|segments|1")]:
+            (None,"","other","ShowLocalTime","ShowLocalTime|1|0|48||0","ShowLocalTime|0|0|48|old|0",
+             "ShowLocalTime|1|0|invalid|segments|1","ShowLocalTime|1|0|7|segments|1","ShowLocalTime|1|0|97|segments|1")]:
         obj=new(stage=None)
         assert "graphics" not in obj
         obj["loaderInfo"]=info
