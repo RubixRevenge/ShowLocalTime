@@ -2,11 +2,15 @@
 
 ShowLocalTime 1.0.0 displays PC local time in the HUD. SFSE registers the plugin as ShowLocalTime. The author is Rubix Engineering.
 
-## Switching from Rubix Clock
+## Package contents
 
-Close Starfield and disable the old mod before deploying this one. The two DLLs have distinct filenames and could both load. Keep a copy of any custom settings and transfer the values to ShowLocalTime.ini. The setting names and defaults are unchanged. The new plugin does not read the old INI.
+Keep these three files together when deploying ShowLocalTime.
 
-The package contains Data/SFSE/Plugins/ShowLocalTime.dll, Data/SFSE/Plugins/ShowLocalTime.ini and Data/Interface/ShowLocalTime100.swf. Keep all three together. The diagnostic log is ShowLocalTime100.log.
+- `Data/SFSE/Plugins/ShowLocalTime.dll`
+- `Data/SFSE/Plugins/ShowLocalTime.ini`
+- `Data/Interface/ShowLocalTime100.swf`
+
+The diagnostic log is `ShowLocalTime100.log`.
 
 ## Build and verify
 
