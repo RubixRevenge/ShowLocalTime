@@ -1,0 +1,93 @@
+ShowLocalTime Source-Available Noncommercial License
+Copyright (c) 2026 InsaneGizzardSauce (RubixRevenge on GitHub)
+
+1. Scope
+
+This license covers the original ShowLocalTime source, project and test
+files, documentation, plugin, HUD movie, settings and installation package.
+It also covers these ShowLocalTime 1.0.0 files when obtained separately.
+
+  DLL       ShowLocalTime.dll
+  SHA-256   0FBB5EFD2802374DBA9BC5ACBB6A3D3A476882FB21A7C7C8CE37708BEFCAE1F0
+  Package   ShowLocalTime-1.0.0-Steam-1.16.244.7z
+  SHA-256   B9D6DA9C55AC25EB3FAB0CD74C000ACB59B0AC2B9427AE83875DF967AAD0AE3C
+
+The Project Owner is InsaneGizzardSauce (RubixRevenge on GitHub). The grant
+extends only to rights the Project Owner holds or is authorized to license.
+Third-party materials, game assets and trademarks are excluded.
+
+2. Existing rights
+
+This license does not narrow earlier valid grants, rights under applicable
+law or rights to view and fork the repository under GitHub's terms.
+Third-party materials remain subject to their own terms.
+
+3. What you may do
+
+Subject to this license, the Project Owner grants you worldwide,
+nonexclusive, royalty-free permission to do the following.
+
+(a) Download, install and use official releases for personal,
+    noncommercial play.
+(b) Inspect, copy, modify, privately build and test the software for
+    noncommercial purposes.
+(c) Develop private, noncommercial extensions and submit patches directly
+    to the Project Owner or through the official ShowLocalTime repository.
+    Credit InsaneGizzardSauce (RubixRevenge on GitHub), preserve this
+    license and applicable notices, and identify material changes.
+(d) Link to the official release without repackaging or hosting its files.
+(e) Publish gameplay videos, streams, screenshots, reviews, tutorials
+    and commentary, including monetized coverage, provided you do not
+    distribute restricted software through that content.
+
+4. Distribution, ports and commercial use
+
+Except as provided in sections 2 and 3, you must obtain prior written
+permission from the Project Owner before distributing, posting, sharing
+or hosting any original or modified project material anywhere else.
+This includes source code, forks, patches, extensions, ports, compiled
+files, mirrors, bundles and repackaged downloads, even if offered free.
+Link to the official project instead of reuploading its files.
+
+You may not sell, paywall or otherwise commercially exploit the software
+or its derivatives, distribute them as part of a paid product or service,
+or reuse covered materials in a mod or collection earning Nexus Mods
+Donation Points. These restrictions apply to source and compiled forms.
+The media permission in section 3(e) remains in effect.
+
+5. Contributions
+
+Contributors retain copyright in their original contributions. Before
+inclusion in an official branch or release, each contributor must confirm
+in writing that they have the right to contribute, identify third-party
+materials and applicable terms, and grant the Project Owner the following
+permission. Submission alone does not transfer ownership.
+
+For each contribution so confirmed and accepted, the contributor grants
+the Project Owner a worldwide, nonexclusive, royalty-free, perpetual and
+irrevocable right to reproduce, use, modify, prepare derivative works
+from, compile and distribute that contribution as part of official
+project source and binary releases. Other recipients remain subject to
+section 4.
+
+6. Notices and attribution
+
+Preserve applicable copyright, license and attribution notices. Do not
+imply endorsement by the Project Owner without written permission.
+Starfield and SFSE are separate requirements. This license grants no
+rights in them.
+
+7. Termination
+
+Permissions granted to you under this license terminate automatically
+upon a material violation. The Project Owner may reinstate them in
+writing. Termination does not affect grants to other recipients or
+permissions under earlier licenses.
+
+8. Disclaimer
+
+THE COVERED MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NON-INFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED
+BY LAW, THE PROJECT OWNER WILL NOT BE LIABLE FOR CLAIMS, DAMAGES OR OTHER
+LIABILITY ARISING FROM THE MATERIALS OR THEIR USE.
