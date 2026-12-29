@@ -5,9 +5,9 @@
     <ProjectConfiguration Include="Tests|x64"><Configuration>Tests</Configuration><Platform>x64</Platform></ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
-    <ProjectGuid>{21DB8977-D905-49A6-A52C-4B76D36D8489}</ProjectGuid>
+    <ProjectGuid>{43504106-B765-4D7D-87F5-878C8887F58E}</ProjectGuid>
     <Keyword>MakeFileProj</Keyword>
-    <RootNamespace>ClockWidgetTests</RootNamespace>
+    <RootNamespace>ShowLocalTime</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -17,30 +17,21 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <PropertyGroup>
-    <OutDir>F:\EngineeringWorkspace\ProductionTransition\outputs\ClockWidget\</OutDir>
-    <IntDir>F:\EngineeringWorkspace\ProductionTransition\outputs\ClockWidget\vs\$(ProjectName)\$(Configuration)\</IntDir>
-    <NMakeBuildCommandLine>powershell.exe -NoProfile -NonInteractive -File "$(ProjectDir)Build.ps1" -TestsOnly</NMakeBuildCommandLine>
+    <OutDir>F:\EngineeringWorkspace\ProductionTransition\outputs\ShowLocalTime\</OutDir>
+    <IntDir>F:\EngineeringWorkspace\ProductionTransition\outputs\ShowLocalTime\vs\$(ProjectName)\$(Configuration)\</IntDir>
+    <NMakeBuildCommandLine>powershell.exe -NoProfile -NonInteractive -File "$(ProjectDir)Build.ps1" -Revision 100</NMakeBuildCommandLine>
     <NMakeReBuildCommandLine>$(NMakeBuildCommandLine)</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>echo Preserving all versioned engineering evidence.</NMakeCleanCommandLine>
     <NMakePreprocessorDefinitions>_WIN64;UNICODE;_UNICODE</NMakePreprocessorDefinitions>
     <AdditionalOptions>/std:c++20</AdditionalOptions>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="tests/v020/corners.py" />
-    <None Include="tests/v020/handoff.py" />
-    <None Include="tests/v020/indicators.py" />
-    <None Include="tests/v020/segments.py" />
-    <None Include="tests/v020/vector_checks.py" />
-    <None Include="tests/v020/viewport.py" />
-    <None Include="tests/v020/native.cpp" />
-    <None Include="tests/extra.cpp" />
-    <None Include="tests/movie.py" />
-    <None Include="tests/verify.py" />
-    <None Include="tests/menu_callback_tests.py" />
-    <None Include="tests/compare_native_and_movie_clocks.py" />
-    <None Include="tests/frame_driven_clock_tests.py" />
-    <None Include="tests/clock_instance_isolation_tests.py" />
-    <None Include="tests/inspect_hud_movie_assets.py" />
+    <None Include="Build.ps1" />
+    <None Include="src\v020\widget.py" />
+    <None Include="src\v020\digits.py" />
+    <None Include="src\v020\RubixClock100.ini" />
+    <None Include="src\v020\placement.py" />
+    <ClCompile Include="src\v020\Clock.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

@@ -17,7 +17,7 @@ function Assert-ClockTool {
     if($LASTEXITCODE -ne 0){throw "Clock tool failed $LASTEXITCODE"}
 }
 $root=$PSScriptRoot
-$work=Join-Path "F:\EngineeringWorkspace\ProductionTransition\outputs\ClockWidget" $Name
+$work=Join-Path "F:\EngineeringWorkspace\ProductionTransition\outputs\ShowLocalTime" $Name
 if(Test-Path -LiteralPath $work){throw 'Choose a fresh build label to preserve earlier evidence'}
 New-Item -ItemType Directory -Path $work | Out-Null
 Set-Location -LiteralPath $work
