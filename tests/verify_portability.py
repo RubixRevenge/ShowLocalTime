@@ -19,7 +19,7 @@ print("PASS build entry points contain no fixed workstation paths")
 if args.baseline:
     def members(directory):
         return {p.relative_to(directory) for p in directory.rglob("*") if p.is_file()}
-    expected = {Path("Data/Interface/ShowLocalTime100.swf"), Path("Data/SFSE/Plugins/ShowLocalTime.dll"),
+    expected = {Path("Data/Interface/ShowLocalTime110.swf"), Path("Data/SFSE/Plugins/ShowLocalTime.dll"),
                 Path("Data/SFSE/Plugins/ShowLocalTime.ini")}
     if not members(args.baseline) == members(args.candidate) == expected:
         raise SystemExit("Package members differ from the release contract")

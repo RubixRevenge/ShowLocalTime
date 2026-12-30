@@ -1,4 +1,4 @@
-"""ShowLocalTime 1.0.0. Emit one AVM2 movie with no game assets as input."""
+"""ShowLocalTime 1.1.0. Emit one AVM2 movie with no game assets as input."""
 from pathlib import Path
 from struct import pack
 import sys
@@ -93,7 +93,10 @@ a.option(0);a.text('ShowLocalTime');a.emit(0xac);a.jump(0x12,missing)
 if modern:
     a.prop('rcOptions');a.get('length');a.integer(6 if vector else 5);a.jump(0x15,missing)
     if vector:
+        if corners:
+            a.option(4);a.text('Planet');a.emit(0xac);a.jump(0x11,'renderer')
         a.option(4);a.text('segments');a.emit(0xac);a.jump(0x12,missing)
+    a.label('renderer')
     a.option(4);a.jump(0x12,missing)
     a.option(3);a.emit(0x73);a.integer(8);a.jump(0x15,missing)
     a.integer(96);a.option(3);a.emit(0x73);a.jump(0x15,missing)
@@ -149,12 +152,57 @@ stop.local();stop.emit(0x27);stop.put('rcBound')
 stop.local();stop.text('enterFrame');stop.prop('rcTick');stop.call('removeEventListener',2,True)
 if corners:
     # Re-evaluate placement when a retained clock returns in the same minute.
+    # Clear old planet digits before invalidating the cache on detachment.
+    stop.option(4);stop.text('Planet');stop.emit(0xac);stop.jump(0x12,'invalidate')
+    stop.prop('graphics');stop.call('clear',0,True)
+    stop.label('invalidate')
     stop.local();stop.text('');stop.put('rcLast')
 stop.label('end');stop.ret()
 
 # rcTick reads local time, avoids reflow until text changes.
-t=Code();t.begin();t.prop('rcBound');t.jump(0x12,'end');t.prop('stage');t.jump(0x12,'off');t.new('Date');t.save(2);t.local()
+t=Code();t.begin();t.prop('rcBound');t.jump(0x12,'end');t.prop('stage');t.jump(0x12,'off')
+if corners:
+    # Read existing HUD providers without subscribing or retaining a game object.
+    # Locals 2 and 3 are reused only after their previous values are consumed.
+    t.option(4);t.text('Planet');t.emit(0xac);t.jump(0x12,'pc')
+    manager='Shared.AS3.Data.BSUIDataManager'
+    t.emit(0x60,q('flash.system.ApplicationDomain'));t.get('currentDomain');t.save(2)
+    t.local(2);t.jump(0x12,'hide')
+    t.local(2);t.text(manager);t.call('hasDefinition',1);t.jump(0x12,'hide')
+    t.local(2);t.text(manager);t.call('getDefinition',1);t.save(2)
+    t.local(2);t.jump(0x12,'hide')
+    def provider(name):
+        t.local(2);t.text(name);t.call('GetDataFromClient',1);t.save(3)
+        t.local(3);t.jump(0x12,'hide')
+        t.local(3);t.get('dataReady');t.jump(0x12,'hide')
+        t.local(3);t.get('data');t.save(3)
+        t.local(3);t.jump(0x12,'hide')
+    provider('LocalEnvironmentData')
+    t.local(3);t.get('bInSpaceship');t.jump(0x11,'hide')
+    provider('LocalEnvData_Frequent')
+    t.integer(0);t.local(3);t.get('fLocalPlanetHoursPerDay');t.jump(0x15,'day')
+    t.jump(0x10,'hide')
+    t.label('day')
+    t.local(3);t.get('fLocalPlanetTime');t.save(2)
+    t.local(2);t.emit(0x20);t.emit(0xac);t.jump(0x11,'hide')
+    t.local(2);t.integer(0);t.jump(0x15,'hide')
+    t.local(2);t.integer(1);t.jump(0x15,'valid')
+    t.label('hide')
+    t.prop('rcLast');t.jump(0x12,'end')
+    t.prop('graphics');t.call('clear',0,True)
+    t.local();t.text('');t.put('rcLast');t.ret()
+    t.label('valid')
+    # Match the Data Menu's normalized 24-hour day and truncate each component.
+    t.local(2);t.integer(24);t.emit(0xa2);t.save(2)
+    t.local();t.local(2);t.emit(0x73)
+    for _ in range(2):
+        t.local(2);t.integer(1);t.emit(0xa4);t.integer(60);t.emit(0xa2);t.save(2)
+        t.local(2);t.emit(0x73)
+    t.jump(0x10,'format')
+    t.label('pc')
+t.new('Date');t.save(2);t.local()
 for f in ['getHours','getMinutes','getSeconds']:t.local(2);t.call(f)
+t.label('format')
 for i in [1,2]:t.option(i);t.text('1');t.emit(0xac)
 t.call('rcFormat',5);t.save(3)
 if vector:

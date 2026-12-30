@@ -16,17 +16,17 @@ namespace rc {
 using U = uint32_t;
 constexpr U game=0x01100F40, sfse=0x00020150;
 // One loader implementation for the 0.2.x line. The original build remains selectable.
-#if defined(SCW_023) || defined(SCW_100)
+#if defined(SCW_023) || defined(SCW_110)
 #define RC_CORNERS
 #endif
-#if defined(SCW_100)
-constexpr U version=0x01000000;
+#if defined(SCW_110)
+constexpr U version=0x01010000;
 constexpr int localRight=1120, localTop=4;
-#define RC_MOVIE "ShowLocalTime100.swf"
-constexpr auto logFormat=L"%ls\\ShowLocalTime100.log";
-constexpr auto movieFormat=L"%ls\\Data\\Interface\\ShowLocalTime100.swf";
-constexpr auto initText="ShowLocalTime 1.0.0 HUD-only initialization";
-#define RC_ID "SLT100"
+#define RC_MOVIE "ShowLocalTime110.swf"
+constexpr auto logFormat=L"%ls\\ShowLocalTime110.log";
+constexpr auto movieFormat=L"%ls\\Data\\Interface\\ShowLocalTime110.swf";
+constexpr auto initText="ShowLocalTime 1.1.0 HUD-only initialization";
+#define RC_ID "SLT110"
 #elif defined(SCW_023)
 constexpr U version=0x00020030;
 constexpr int localRight=1120, localTop=4;
@@ -160,17 +160,23 @@ void settings() {
     cfg.seconds=number(L"Clock",L"ShowSeconds",0,0,1);
     cfg.solid=number(L"Clock",L"SolidBackground",0,0,1);
 #if defined(SCW_022) || defined(RC_CORNERS)
+    // Keep the original marker for PC time and INIs without TimeSource.
+    wchar_t source[32]{};
+    GetPrivateProfileStringW(L"Clock",L"TimeSource",L"PC",source,32,ini);
+    const bool planet=!_wcsicmp(source,L"Planet");
+    if(!planet && _wcsicmp(source,L"PC"))log("Unknown TimeSource, using PC");
+    const char* mode=planet ? "Planet" : "segments";
 #ifdef RC_CORNERS
     if(!legacy) {
         const int dx=number(L"Clock",L"XOffset",0,-8192,8192);
         const int dy=number(L"Clock",L"YOffset",0,-8192,8192);
-        sprintf_s(cfg.marker,"ShowLocalTime|%d|%d|%d|segments|%d|%s|%d|%d",
-                  cfg.twelve,cfg.seconds,cfg.size,cfg.solid,code,dx,dy);
+        sprintf_s(cfg.marker,"ShowLocalTime|%d|%d|%d|%s|%d|%s|%d|%d",
+                  cfg.twelve,cfg.seconds,cfg.size,mode,cfg.solid,code,dx,dy);
     } else
 #endif
     {
         // The six-field marker preserves absolute placement for earlier INIs.
-        sprintf_s(cfg.marker,"ShowLocalTime|%d|%d|%d|segments|%d",cfg.twelve,cfg.seconds,cfg.size,cfg.solid);
+        sprintf_s(cfg.marker,"ShowLocalTime|%d|%d|%d|%s|%d",cfg.twelve,cfg.seconds,cfg.size,mode,cfg.solid);
     }
 #else
     wchar_t font[80]{};

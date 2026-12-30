@@ -1,13 +1,13 @@
 # Release | x64. Build or optionally package without deploying it.
 [CmdletBinding()]
 param([ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Name,
-      [ValidateSet('100')][string]$Revision='100',[switch]$TestsOnly,
+      [ValidateSet('110')][string]$Revision='110',[switch]$TestsOnly,
       [switch]$Package, [string]$SevenZip, [string]$GameRoot,
       [string]$OutputRoot=$env:SLT_OUTPUT_ROOT)
 $major=[int]$Revision.Substring(0,1)
 $minor=[int]$Revision.Substring(1,1)
 $patch=[int]$Revision.Substring(2)
-$task=if($Revision -eq '100'){'SCW-013'}else{'SCW-{0:D3}' -f (9+$patch)}
+$task=if($Revision -eq '110'){'SLT-110'}else{'SCW-{0:D3}' -f (9+$patch)}
 $version="$major.$minor.$patch"
 $numeric=($major -shl 24) -bor ($minor -shl 16) -bor ($patch -shl 4)
 if(!$Name){$Name=$task.Replace('-','')+'-'+(Get-Date -Format 'yyyyMMdd-HHmmss-fff')}
@@ -72,15 +72,15 @@ $ini=Join-Path $plug 'ShowLocalTime.ini'
 $dll=Join-Path $plug 'ShowLocalTime.dll'
 $swf=Join-Path $interface "ShowLocalTime$Revision.swf"
 $pdb=Join-Path $work 'ShowLocalTime.pdb'
-$template='ShowLocalTime100.ini'
+$template='ShowLocalTime110.ini'
 Copy-Item -LiteralPath "$root\src\v020\$template" -Destination $ini
-# 1.0.0 reuses the exact movie that passed Henry's SCW-012 test.
-$renderer=if($Revision -eq '100'){'023'}else{$Revision}
+# Use the corner-aware vector renderer.
+$renderer=if($Revision -eq '110'){'023'}else{$Revision}
 python.exe -B -X utf8 "$root\src\v020\widget.py" $swf $renderer
 Assert-ClockTool
 $hex=(Get-FileHash -LiteralPath $swf).Hash
-if($Revision -eq '100' -and $hex -ne 'C55774F9781EF7AE6745C6BD9E4851AB0F205E80E15137AFB5E7FEDC10BD990F'){
-    throw 'ShowLocalTime 1.0.0 movie differs from the reviewed identity build'
+if($Revision -eq '110' -and $hex -ne '4DCAE1916512DFDD1E5F28B8A39579EBAD0FC88048DDCE30101D340CF4E9E8CC'){
+    throw 'ShowLocalTime 1.1.0 movie differs from the reviewed planetary clock build'
 }
 $words=foreach($i in 0..31){'0x'+$hex.Substring(2*$i,2)}
 [IO.File]::WriteAllText((Join-Path $work 'widget_hash.inc'),($words -join ',')+[char]10,[Text.Encoding]::ASCII)

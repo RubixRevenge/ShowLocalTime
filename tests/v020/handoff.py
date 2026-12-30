@@ -164,6 +164,58 @@ def full_day(vm):
     return counts
 
 
+def check_planet(vm,marker):
+    """Exercise actual movie instructions with independently supplied local-day fractions."""
+    vm["now"]=(7,11,9)
+    before=vm["date_reads"]
+    vm["domain"]={}
+    obj=vm["Node"](vm["fields"],stage=True,parent=None,loaderInfo={"loader":{"name":marker}})
+    vm["run"](obj,2)
+    assert not obj.get("graphics"), "unavailable planet must not display PC time"
+    provider={"dataReady":False,"data":None}
+    vm["domain"]["Shared.AS3.Data.BSUIDataManager"]={
+        "LocalEnvData_Frequent":provider,
+        "LocalEnvironmentData":{"dataReady":True,"data":{"bInSpaceship":False}}}
+    def tick():
+        vm["run"](obj,obj["enterFrame"],None)
+    tick()
+    assert not obj.get("graphics")
+    provider["dataReady"]=True
+    for value,expected in [(0,"00:00:00"),(.5,"12:00:00"),(.999999,"23:59:59"),
+                           (.25,"06:00:00"),(.875,"21:00:00")]:
+        provider["data"]={"fLocalPlanetTime":value,"fGalacticStandardTime":.125,
+                          "fLocalPlanetHoursPerDay":49}
+        tick()
+        assert obj["rcLast"]==expected and obj["graphics"]
+        count=obj["clears"]
+        tick()
+        assert obj["clears"]==count
+    for bad in [None,{},{"fLocalPlanetTime":-1},{"fLocalPlanetTime":1.5},
+                {"fLocalPlanetTime":float("nan")},{"fLocalPlanetTime":None},
+                {"fLocalPlanetTime":.5,"fLocalPlanetHoursPerDay":0}]:
+        provider["data"]=({"fLocalPlanetHoursPerDay":24,**bad} if bad is not None else None)
+        tick()
+        assert not obj["graphics"]
+        provider["data"]={"fLocalPlanetTime":.5,"fLocalPlanetHoursPerDay":24}
+        tick()
+        assert obj["rcLast"]=="12:00:00" and obj["graphics"]
+    env=vm["domain"]["Shared.AS3.Data.BSUIDataManager"]["LocalEnvironmentData"]["data"]
+    env["bInSpaceship"]=True
+    tick()
+    assert not obj["graphics"]
+    env["bInSpaceship"]=False
+    obj["rcOptions"][1:3]=["1","0"]
+    tick()
+    assert obj["rcLast"]=="12:00 PM" and vm["date_reads"]==before
+    obj["stage"]=None
+    vm["run"](obj,obj["removedFromStage"],None)
+    vm["domain"]={}
+    obj["stage"]=True
+    vm["run"](obj,obj["addedToStage"],None)
+    assert not obj["graphics"], "stale planet on reattachment"
+    vm["domain"]=None
+
+
 def run():
     movie,ini,exe=map(lambda x:Path(x).resolve(),sys.argv[1:4])
     db="-" if sys.argv[4]=="-" else Path(sys.argv[4]).resolve()
@@ -176,7 +228,7 @@ def run():
     if result.returncode or result.stderr:
         raise RuntimeError((result.returncode,result.stderr))
     markers=dict(line.split(" ",1) for line in result.stdout.splitlines() if not line.startswith("PASS"))
-    assert "PASS native host" in result.stdout and markers.keys()=={"LOADER","OPTIONS"}
+    assert "PASS native host" in result.stdout and markers.keys()=={"LOADER","OPTIONS","PLANET"}
     log=Path("synthetic.log").read_text(encoding="ascii")
     for message in ("SFSE host","Missing SFSE menu interface",f"Cannot read Data/Interface/{movie.name}",
                     "Clock SWF invalid","Cannot open Address Library","Address Library unreadable","Menu callback registered",
@@ -193,13 +245,14 @@ def run():
         ["ShowLocalTime.rcStop","removeEventListener","enterFrame","rcTick"]]
     assert meta["time_refs"]==[["ShowLocalTime.rcTick",key] for key in ("Date","getHours","getMinutes","getSeconds")]
     vm=e.decode(movie)
+    check_planet(vm,markers["PLANET"])
     if vm["vector"]:
         import vector_checks
         if vm["corners"]:
-            assert movie.name in ("ShowLocalTime023.swf","ShowLocalTime100.swf")
+            assert movie.name in ("ShowLocalTime023.swf","ShowLocalTime110.swf")
         else:
             assert movie.name=="ShowLocalTime022.swf"
-        default_size=24 if movie.name=="ShowLocalTime100.swf" else 36
+        default_size=24 if movie.name=="ShowLocalTime110.swf" else 36
         result_native=result.stdout.splitlines()
         if vm["corners"]:
             import corners

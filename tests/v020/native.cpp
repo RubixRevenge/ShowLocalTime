@@ -12,8 +12,8 @@ namespace {
 int registrations=0,acquired=0,released=0,attached=0,loads=0,listeners=0;
 std::string fault,menuName="HUDMenu",loaderName;
 int loader,info,parent,request;
-#if defined(SCW_100)
-constexpr auto movieFile="ShowLocalTime100.swf";
+#if defined(SCW_110)
+constexpr auto movieFile="ShowLocalTime110.swf";
 constexpr int anchor=1120, topEdge=4;
 #elif defined(SCW_023)
 constexpr auto movieFile="ShowLocalTime023.swf";
@@ -28,7 +28,7 @@ constexpr int anchor=1120, topEdge=4;
 constexpr auto movieFile="ShowLocalTime020.swf";
 constexpr int anchor=0, topEdge=0;
 #endif
-#ifdef SCW_100
+#ifdef SCW_110
 constexpr auto expectedMarker="ShowLocalTime|0|0|24|segments|0|TR|0|0";
 constexpr auto customMarker="ShowLocalTime|1|1|37|segments|1";
 #elif defined(SCW_023)
@@ -114,7 +114,7 @@ int wmain(int argc,wchar_t** argv){
 #endif
     wcscpy_s(ini,argv[2]);settings();
     assert(!strcmp(cfg.marker,expectedMarker));
-#ifdef SCW_100
+#ifdef SCW_110
     assert(cfg.size==24 && cfg.x==1884 && cfg.y==36 && !cfg.twelve && !cfg.seconds && !cfg.solid);
 #elif defined(SCW_022) || defined(SCW_023)
     assert(cfg.size==36 && cfg.x==1920-cfg.size && cfg.y==cfg.size);
@@ -144,6 +144,12 @@ int wmain(int argc,wchar_t** argv){
     auto write=[](const wchar_t* key,const wchar_t* value){
         assert(WritePrivateProfileStringW(L"Clock",key,value,ini));
     };
+    // Planet selection is case insensitive. Unsupported sources preserve PC mode.
+    write(L"TimeSource",L"pLaNeT");write(L"Corner",L"TopRight");settings();
+    assert(!strcmp(cfg.marker,"ShowLocalTime|0|1|36|Planet|0|TR|0|0"));
+    printf("PLANET %s\n",cfg.marker);
+    write(L"TimeSource",L"UTC");settings();
+    assert(!strcmp(cfg.marker,"ShowLocalTime|0|1|36|segments|0|TR|0|0"));
     write(L"XOffset",L"-24");write(L"YOffset",L"+12");
     for(auto pair:{std::pair{L"TopLeft","TL"},std::pair{L"TopRight","TR"},
                    std::pair{L"BottomLeft","BL"},std::pair{L"bottomRIGHT","BR"}}){

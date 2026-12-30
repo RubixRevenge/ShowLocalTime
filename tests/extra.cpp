@@ -2,9 +2,9 @@
 // Additional checks on a round-tripped DLL and isolated database fixtures.
 // Load the PE without calling the SFSE entry (would request real game resources).
 #define RC_TEST
-#if defined(SCW_100)
+#if defined(SCW_110)
 #include "../src/v020/Clock.cpp"
-constexpr unsigned expectedVersion=0x01000000;
+constexpr unsigned expectedVersion=0x01010000;
 #elif defined(SCW_023)
 #include "../src/v020/Clock.cpp"
 constexpr unsigned expectedVersion=0x20030;

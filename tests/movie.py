@@ -121,6 +121,7 @@ def run(obj,i,*args):
             elif corners and x is obj and v in ('parent','x','y','scaleX','scaleY'):
                 push(obj.get(v,1 if v.startswith('scale') else None if v=='parent' else 0))
             elif corners and x=='flash.system.ApplicationDomain' and v=='currentDomain':push(domain)
+            elif isinstance(x,dict):push(x.get(v))
             else:push(x[v])
         elif op in (0x61,0x68):
             val=pop();pop()[v]=val
@@ -131,9 +132,12 @@ def run(obj,i,*args):
             a=arguments(w);receiver=pop();result=None
             if v in methods:result=run(receiver,methods[v],*a)
             elif corners and v in ('getDefinition','hasDefinition'):
-                assert receiver is domain and a==['scaleform.gfx.Extensions']
+                assert receiver is domain and a in (['scaleform.gfx.Extensions'],['Shared.AS3.Data.BSUIDataManager'])
                 push_definition=a[0] in domain
                 result=push_definition if v=='hasDefinition' else domain[a[0]]
+            elif corners and v=='GetDataFromClient':
+                assert receiver is domain['Shared.AS3.Data.BSUIDataManager'] and len(a)==1
+                result=receiver.get(a[0])
             elif corners and v=='globalToLocal':
                 assert receiver is obj['parent'] and len(a)==1
                 result=receiver[v](a[0])
@@ -160,6 +164,9 @@ def run(obj,i,*args):
         elif op==0x90:push(-pop())
         elif op in (0x73,0x74):
             value=pop()
+            if isinstance(value,(int,float)):
+                push(int(value))
+                continue
             try:push(int(value,16 if value.lower().startswith('0x') else 10))
             except ValueError:
                 assert modern and op==0x73 and value.isalpha()  # nonnumeric ASCII to int
@@ -176,7 +183,8 @@ def run(obj,i,*args):
             if bool(pop())==(op==17):pc=v
         elif op in (21,25):
             b=pop();a=pop()
-            if (a<b if op==21 else a==b):pc=v
+            # Missing dynamic data fields compare unordered in AVM2.
+            if (a is not None and b is not None and a<b if op==21 else a==b):pc=v
         elif op in (0x47,0x48):
             result=pop() if op==0x48 else None
             assert not stack

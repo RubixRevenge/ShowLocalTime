@@ -8,7 +8,7 @@
     <None Include="Build.ps1"><Filter>Build and verification</Filter></None>
     <None Include="src\v020\widget.py"><Filter>Plugin</Filter></None>
     <None Include="src\v020\digits.py"><Filter>Plugin</Filter></None>
-    <None Include="src\v020\ShowLocalTime100.ini"><Filter>Plugin</Filter></None>
+    <None Include="src\v020\ShowLocalTime110.ini"><Filter>Plugin</Filter></None>
     <None Include="src\v020\placement.py"><Filter>Plugin</Filter></None>
     <ClCompile Include="src\v020\Clock.cpp"><Filter>Plugin</Filter></ClCompile>
   </ItemGroup>

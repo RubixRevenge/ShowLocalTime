@@ -71,7 +71,8 @@ def inspect(obj,now,mode,size=48,solid=False):
 def check(vm,markers,default_size=36):
     locale.setlocale(locale.LC_TIME,"C")
     suffix="|TR|0|0" if vm["corners"] else ""
-    assert markers=={"LOADER":f"ShowLocalTime|0|0|{default_size}|segments|0"+suffix,"OPTIONS":"ShowLocalTime|1|1|37|segments|1"}
+    assert markers=={"LOADER":f"ShowLocalTime|0|0|{default_size}|segments|0"+suffix,"OPTIONS":"ShowLocalTime|1|1|37|segments|1",
+                     "PLANET":"ShowLocalTime|0|1|36|Planet|0|TR|0|0"}
     assert [kind for kind,_ in vm["tags"]]==[69,82,76,1,0]
     assert indicators.Bits(vm["movie"][8:]).rect()==[0,1152,0,160]
     for forbidden in (b"TextField",b"GlowFilter",b"TextFormat",b"$MAIN",b"rcMarked",b"addChild"):

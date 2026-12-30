@@ -21,7 +21,7 @@
     <SLT_OUTPUT_ROOT Condition="'$(SLT_OUTPUT_ROOT)'==''">$(ProjectDir)build</SLT_OUTPUT_ROOT>
     <OutDir>$(SLT_OUTPUT_ROOT)\</OutDir>
     <IntDir>$(SLT_OUTPUT_ROOT)\vs\$(ProjectName)\$(Configuration)\</IntDir>
-    <NMakeBuildCommandLine>powershell.exe -NoProfile -NonInteractive -File "$(ProjectDir)Build.ps1" -OutputRoot "$(SLT_OUTPUT_ROOT)" -Revision 100</NMakeBuildCommandLine>
+    <NMakeBuildCommandLine>powershell.exe -NoProfile -NonInteractive -File "$(ProjectDir)Build.ps1" -OutputRoot "$(SLT_OUTPUT_ROOT)" -Revision 110</NMakeBuildCommandLine>
     <NMakeReBuildCommandLine>$(NMakeBuildCommandLine)</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>echo Preserving all versioned engineering evidence.</NMakeCleanCommandLine>
     <NMakePreprocessorDefinitions>_WIN64;UNICODE;_UNICODE</NMakePreprocessorDefinitions>
@@ -31,7 +31,7 @@
     <None Include="Build.ps1" />
     <None Include="src\v020\widget.py" />
     <None Include="src\v020\digits.py" />
-    <None Include="src\v020\ShowLocalTime100.ini" />
+    <None Include="src\v020\ShowLocalTime110.ini" />
     <None Include="src\v020\placement.py" />
     <ClCompile Include="src\v020\Clock.cpp" />
   </ItemGroup>

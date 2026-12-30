@@ -1,6 +1,6 @@
 # ShowLocalTime
 
-ShowLocalTime 1.0.0 displays PC local time in the HUD. SFSE registers the plugin as ShowLocalTime. The author is Rubix Engineering.
+ShowLocalTime 1.1.0 displays either your PC time or the current planet’s local time on the HUD. SFSE registers the plugin as ShowLocalTime. The author is Rubix Engineering.
 
 ## Player requirements
 
@@ -10,9 +10,22 @@ ShowLocalTime 1.0.0 displays PC local time in the HUD. SFSE registers the plugin
 | Starfield Script Extender (SFSE) | 0.2.21 |
 | [Address Library for SFSE Plugins](https://www.nexusmods.com/starfield/mods/3256) | Database for 1.16.244.0, verified with All in one v22 |
 
-Start Starfield through SFSE. ShowLocalTime needs `Data/SFSE/Plugins/versionlib-1-16-244-0.bin` to resolve the HUD functions. If the file is missing or its contents differ from the supported database, the plugin stops before registering the clock. The verified file has SHA-256 `299ea1b4da35b42e9bf1b8ed94fa980694a4dcbebfc7693201619c4c08fa49d8`. The “v5” text in the 1.0.0 diagnostic log is not a download version.
+Start Starfield through SFSE. ShowLocalTime needs `Data/SFSE/Plugins/versionlib-1-16-244-0.bin` to resolve the HUD functions. If the file is missing or its contents differ from the supported database, the plugin stops before registering the clock. The verified file has SHA-256 `299ea1b4da35b42e9bf1b8ed94fa980694a4dcbebfc7693201619c4c08fa49d8`. The “v5” text in the diagnostic log is not a download version.
 
 Edit ShowLocalTime.ini with Starfield closed. Players do not need Visual Studio, Python or the build tools.
+
+## Choosing a clock
+
+Set `TimeSource` under `[Clock]` in `Data/SFSE/Plugins/ShowLocalTime.ini` before launching Starfield.
+
+- `TimeSource=PC` keeps the real-world clock. This is the default for existing INIs, including files without the setting.
+- `TimeSource=Planet` uses the local day shown in the Data Menu. The clock hides aboard ships, including landed ships, and when local data is unavailable. It never substitutes PC time or UT. Seconds follow HUD samples and may advance in steps.
+
+Both choices use the existing size, corner, offsets, 12/24-hour format, seconds and backing settings. Use one version at a time and preserve any personal INI changes when updating.
+
+### Functional acceptance for 1.1.0
+
+Planet mode awaits an in-game test. On foot, compare the HUD with the Data Menu's **local** time on two planets with different day lengths. Check again after waiting across midnight and after travel. Allow for time advancing while opening the menu. Check that boarding hides the clock and disembarking restores fresh local time. Then restart with PC mode and compare against Windows. Individual shop schedules are outside the clock's scope.
 
 ## Package contents
 
@@ -20,9 +33,9 @@ Keep these three files together when deploying ShowLocalTime.
 
 - `Data/SFSE/Plugins/ShowLocalTime.dll`
 - `Data/SFSE/Plugins/ShowLocalTime.ini`
-- `Data/Interface/ShowLocalTime100.swf`
+- `Data/Interface/ShowLocalTime110.swf`
 
-The diagnostic log is `ShowLocalTime100.log`.
+The diagnostic log is `ShowLocalTime110.log`.
 
 ## Building from a clean checkout
 
@@ -50,9 +63,9 @@ Packaging requires 7z.exe on PATH or an explicit -SevenZip path. It extracts the
 
 The optional -GameRoot check reads the installed executable, SFSE files and Address Library and verifies their expected hashes. It enables the real database acceptance and fault tests. It can also be combined with -Package. Without it the build makes no claim about the installed runtime. The DLL always enforces its own compatibility checks in game. Confirm visibility and timekeeping in gameplay separately.
 
-### Reproducing 1.0.0
+### Reproducing 1.1.0
 
-The reference build used MSVC 14.52.37025, Windows SDK 10.0.26100.0, Python 3.14.11 and 7-Zip 24.08 x64. Compare the archive SHA-256 to LICENSE.txt. Run the following with two extracted package roots, each containing Data, for an exact file comparison.
+The reference build used MSVC 14.52.37025, Windows SDK 10.0.26100.0, Python 3.14.11 and 7-Zip 24.08 x64. Run the following with two extracted package roots, each containing Data, for an exact file comparison.
 
 ```powershell
 python -B tests/verify_portability.py --baseline "reference" --candidate "candidate"
