@@ -6,6 +6,7 @@
   </Configurations>
   <Folder Name="/Documentation/">
     <File Path="README.md" />
+    <File Path="RELEASE-NOTES.md" />
     <File Path="LICENSE.txt" />
   </Folder>
   <Project Path="ShowLocalTime.vcxproj">

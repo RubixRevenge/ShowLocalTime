@@ -2,6 +2,8 @@
 
 ShowLocalTime 1.1.0 displays your PC time, the current planet’s local time, or both on the HUD. SFSE registers the plugin as ShowLocalTime. The author is Rubix Engineering.
 
+[Download 1.1.0 for Steam](https://github.com/RubixRevenge/ShowLocalTime/releases/download/v1.1.0/ShowLocalTime-1.1.0-Steam-1.16.244.7z) · [Release notes and archive checksum](RELEASE-NOTES.md)
+
 ## Player requirements
 
 | Requirement | Supported version |
@@ -11,6 +13,10 @@ ShowLocalTime 1.1.0 displays your PC time, the current planet’s local time, or
 | [Address Library for SFSE Plugins](https://www.nexusmods.com/starfield/mods/3256) | Database for 1.16.244.0, verified with All in one v22 |
 
 Start Starfield through SFSE. ShowLocalTime needs `Data/SFSE/Plugins/versionlib-1-16-244-0.bin` to resolve the HUD functions. If the file is missing or its contents differ from the supported database, the plugin stops before registering the clock. The verified file has SHA-256 `299ea1b4da35b42e9bf1b8ed94fa980694a4dcbebfc7693201619c4c08fa49d8`. The “v5” text in the diagnostic log is not a download version.
+
+### Installation and upgrades
+
+Close Starfield. If upgrading, save your custom INI settings and remove the previous version. Install the release 7z through your mod manager and deploy it. To keep your preferences, transfer the settings into the supplied INI. An old INI without `TimeSource` keeps the PC clock alone.
 
 Edit ShowLocalTime.ini with Starfield closed. Players do not need Visual Studio, Python or the build tools.
 
