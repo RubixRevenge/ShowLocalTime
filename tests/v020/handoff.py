@@ -216,6 +216,62 @@ def check_planet(vm,marker):
     vm["domain"]=None
 
 
+def check_both(vm,marker):
+    """Two independent readings share a corner, with labels and no stale second row."""
+    import vector_checks
+    vm["now"]=(7,11,9)
+    env={"bInSpaceship":False}
+    planet={"fLocalPlanetTime":.75,"fLocalPlanetHoursPerDay":49}
+    vm["domain"]={"Shared.AS3.Data.BSUIDataManager":{
+        "LocalEnvironmentData":{"dataReady":True,"data":env},
+        "LocalEnvData_Frequent":{"dataReady":True,"data":planet}}}
+    for mode in range(4):
+        options=marker.split("|")
+        options[1:4]=[str(mode&1),str(mode>>1),"24"]
+        options[5:7]=[str(mode&1),("TR","TL","BR","BL")[mode]]
+        obj=vm["Node"](vm["fields"],stage=True,parent=None,loaderInfo={"loader":{"name":"|".join(options)}})
+        vm["run"](obj,2)
+        def tick():
+            vm["run"](obj,obj["enterFrame"],None)
+        pc=vector_checks.expected(vm["now"],mode)
+        game=vector_checks.expected((18,0,0),mode)
+        assert obj["rcLast"]==pc+"|"+game, obj["rcLast"]
+        count=obj["clears"]
+        tick()
+        assert obj["clears"]==count
+        def white():
+            trace=obj["graphics"]
+            return [trace[i+1][1:] for i in range(0,len(trace),3) if trace[i][1]==0xffffff]
+        width=(146+82*bool(mode&2)+66*bool(mode&1))/2
+        rows=white()
+        assert any(x<1120-width and y<28 for x,y,w,h in rows)
+        assert any(x<1120-width and y>=32 for x,y,w,h in rows)
+        assert all(4<=y and y+h<=56 and (y+h<=28 or y>=32) for x,y,w,h in rows)
+        assert obj["y"]+32+4==(1080-24-52 if mode>=2 else 24)
+        env["bInSpaceship"]=True
+        tick()
+        assert obj["rcLast"]==pc+"|" and white() and all(y+h<=28 for x,y,w,h in white())
+        env["bInSpaceship"]=False
+        tick()
+        assert white()==rows
+        # Advance each source alone. The opposite row must remain unchanged.
+        planet["fLocalPlanetTime"]=.25
+        tick()
+        changed=white()
+        assert [r for r in changed if r[1]<28]==[r for r in rows if r[1]<28]
+        assert changed!=rows
+        vm["now"]=(8,12,10)
+        reads=vm["date_reads"]
+        tick()
+        assert vm["date_reads"]==reads+1
+        assert [r for r in white() if r[1]>=32]==[r for r in changed if r[1]>=32]
+        assert white()!=changed
+        vm["now"]=(7,11,9)
+        planet["fLocalPlanetTime"]=.75
+    print("PASS Both independent rows, four formats and corners, ship suppression and recovery")
+    vm["domain"]=None
+
+
 def run():
     movie,ini,exe=map(lambda x:Path(x).resolve(),sys.argv[1:4])
     db="-" if sys.argv[4]=="-" else Path(sys.argv[4]).resolve()
@@ -228,7 +284,7 @@ def run():
     if result.returncode or result.stderr:
         raise RuntimeError((result.returncode,result.stderr))
     markers=dict(line.split(" ",1) for line in result.stdout.splitlines() if not line.startswith("PASS"))
-    assert "PASS native host" in result.stdout and markers.keys()=={"LOADER","OPTIONS","PLANET"}
+    assert "PASS native host" in result.stdout and markers.keys()=={"LOADER","OPTIONS","PLANET","BOTH"}
     log=Path("synthetic.log").read_text(encoding="ascii")
     for message in ("SFSE host","Missing SFSE menu interface",f"Cannot read Data/Interface/{movie.name}",
                     "Clock SWF invalid","Cannot open Address Library","Address Library unreadable","Menu callback registered",
@@ -246,6 +302,7 @@ def run():
     assert meta["time_refs"]==[["ShowLocalTime.rcTick",key] for key in ("Date","getHours","getMinutes","getSeconds")]
     vm=e.decode(movie)
     check_planet(vm,markers["PLANET"])
+    check_both(vm,markers["BOTH"])
     if vm["vector"]:
         import vector_checks
         if vm["corners"]:

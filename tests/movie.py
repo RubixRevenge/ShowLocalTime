@@ -49,7 +49,7 @@ for i in range(u()):
     assert all(u()==0 for _ in range(n+2))
 assert params==[0,0,0,1,1,1,5]+([1,4,4,6] if vector else [])+([1] if corners else [])
 assert u()==0 and u()==1 and names[u()]=='ShowLocalTime' and names[u()]==('flash.display.MovieClip' if modern else 'flash.display.Sprite')
-trait_count=13 if corners else 12 if vector else 8 if modern else 7
+trait_count=14 if corners else 13 if vector else 8 if modern else 7
 assert [u(),u(),u(),u()]==[1,0,2,trait_count]
 fields={};methods={}
 for i in range(trait_count):
@@ -195,7 +195,7 @@ def run(obj,i,*args):
 run(Node(),0);run(Node(),1)
 frame='rcBound' in fields
 if vector:
-    assert set(fields)=={'rcLast','rcOptions','rcBound','rcScale'}
+    assert set(fields)=={'rcLast','rcOptions','rcBound','rcScale','rcRow'}
     assert list(methods)==['rcStart','rcStop','rcTick','rcFormat','rcPaint','rcLine','rcGlyph','rcBox']+(['rcPlace'] if corners else [])
 else:assert set(fields)==({'rcLabel','rcOptions','rcBound' if frame else 'rcTimer'}|({'rcMarked'} if modern else set()))
 def active(obj):

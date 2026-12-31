@@ -148,6 +148,10 @@ int wmain(int argc,wchar_t** argv){
     write(L"TimeSource",L"pLaNeT");write(L"Corner",L"TopRight");settings();
     assert(!strcmp(cfg.marker,"ShowLocalTime|0|1|36|Planet|0|TR|0|0"));
     printf("PLANET %s\n",cfg.marker);
+    // Both preserves placement and format through the native-to-movie handoff.
+    write(L"TimeSource",L"bOtH");settings();
+    assert(!strcmp(cfg.marker,"ShowLocalTime|0|1|36|Both|0|TR|0|0"));
+    printf("BOTH %s\n",cfg.marker);
     write(L"TimeSource",L"UTC");settings();
     assert(!strcmp(cfg.marker,"ShowLocalTime|0|1|36|segments|0|TR|0|0"));
     write(L"XOffset",L"-24");write(L"YOffset",L"+12");

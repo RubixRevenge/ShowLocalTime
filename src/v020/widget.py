@@ -94,6 +94,7 @@ if modern:
     a.prop('rcOptions');a.get('length');a.integer(6 if vector else 5);a.jump(0x15,missing)
     if vector:
         if corners:
+            a.option(4);a.text('Both');a.emit(0xac);a.jump(0x11,'renderer')
             a.option(4);a.text('Planet');a.emit(0xac);a.jump(0x11,'renderer')
         a.option(4);a.text('segments');a.emit(0xac);a.jump(0x12,missing)
     a.label('renderer')
@@ -153,7 +154,7 @@ stop.local();stop.text('enterFrame');stop.prop('rcTick');stop.call('removeEventL
 if corners:
     # Re-evaluate placement when a retained clock returns in the same minute.
     # Clear old planet digits before invalidating the cache on detachment.
-    stop.option(4);stop.text('Planet');stop.emit(0xac);stop.jump(0x12,'invalidate')
+    stop.option(4);stop.text('segments');stop.emit(0xac);stop.jump(0x11,'invalidate')
     stop.prop('graphics');stop.call('clear',0,True)
     stop.label('invalidate')
     stop.local();stop.text('');stop.put('rcLast')
@@ -164,7 +165,7 @@ t=Code();t.begin();t.prop('rcBound');t.jump(0x12,'end');t.prop('stage');t.jump(0
 if corners:
     # Read existing HUD providers without subscribing or retaining a game object.
     # Locals 2 and 3 are reused only after their previous values are consumed.
-    t.option(4);t.text('Planet');t.emit(0xac);t.jump(0x12,'pc')
+    t.option(4);t.text('segments');t.emit(0xac);t.jump(0x11,'pc')
     manager='Shared.AS3.Data.BSUIDataManager'
     t.emit(0x60,q('flash.system.ApplicationDomain'));t.get('currentDomain');t.save(2)
     t.local(2);t.jump(0x12,'hide')
@@ -188,6 +189,9 @@ if corners:
     t.local(2);t.integer(0);t.jump(0x15,'hide')
     t.local(2);t.integer(1);t.jump(0x15,'valid')
     t.label('hide')
+    t.option(4);t.text('Both');t.emit(0xac);t.jump(0x12,'planetOnly')
+    t.text('');t.save(3);t.jump(0x10,'pc')
+    t.label('planetOnly')
     t.prop('rcLast');t.jump(0x12,'end')
     t.prop('graphics');t.call('clear',0,True)
     t.local();t.text('');t.put('rcLast');t.ret()
@@ -198,13 +202,21 @@ if corners:
     for _ in range(2):
         t.local(2);t.integer(1);t.emit(0xa4);t.integer(60);t.emit(0xa2);t.save(2)
         t.local(2);t.emit(0x73)
-    t.jump(0x10,'format')
+    for i in [1,2]:t.option(i);t.text('1');t.emit(0xac)
+    t.call('rcFormat',5);t.save(3)
+    t.option(4);t.text('Planet');t.emit(0xac);t.jump(0x11,'paint')
     t.label('pc')
+# Read the PC once per tick in either PC or Both mode.
 t.new('Date');t.save(2);t.local()
 for f in ['getHours','getMinutes','getSeconds']:t.local(2);t.call(f)
-t.label('format')
 for i in [1,2]:t.option(i);t.text('1');t.emit(0xac)
-t.call('rcFormat',5);t.save(3)
+t.call('rcFormat',5)
+if corners:
+    t.option(4);t.text('Both');t.emit(0xac);t.jump(0x12,'save')
+    t.text('|');t.emit(0xa0);t.local(3);t.emit(0xa0)
+    t.label('save')
+t.save(3)
+t.label('paint')
 if vector:
     digits.changed(t)
 else:
@@ -256,7 +268,7 @@ def abc():
     fields=['rcLabel','rcOptions','rcBound']
     if vector:
         functions.extend(name for name,*_ in drawing)
-        fields=['rcLast','rcOptions','rcBound','rcScale']
+        fields=['rcLast','rcOptions','rcBound','rcScale','rcRow']
     elif modern:fields.append('rcMarked')
     traits=b''.join(seq(q(key),0,i+1,0,0) for i,key in enumerate(fields))
     traits+=b''.join(seq(q(key),1,0,i+3) for i,key in enumerate(functions))

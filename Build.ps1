@@ -79,7 +79,7 @@ $renderer=if($Revision -eq '110'){'023'}else{$Revision}
 python.exe -B -X utf8 "$root\src\v020\widget.py" $swf $renderer
 Assert-ClockTool
 $hex=(Get-FileHash -LiteralPath $swf).Hash
-if($Revision -eq '110' -and $hex -ne '4DCAE1916512DFDD1E5F28B8A39579EBAD0FC88048DDCE30101D340CF4E9E8CC'){
+if($Revision -eq '110' -and $hex -ne 'DFFEA57B0993A7EC61BDBA0F93F3363E54E237FC60BA3E1CF6BAF625B7A3D858'){
     throw 'ShowLocalTime 1.1.0 movie differs from the reviewed planetary clock build'
 }
 $words=foreach($i in 0..31){'0x'+$hex.Substring(2*$i,2)}

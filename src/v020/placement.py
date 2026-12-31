@@ -59,7 +59,13 @@ def build(Code,q):
     # X is right-positive, Y is up-positive in all four corners.
     for axis,far in enumerate((('TR','BR'),('BL','BR'))):
         key='xy'[axis]
-        c.local(8+axis); c.local(11+axis); c.emit(SUB); c.save(15)
+        c.local(8+axis); c.local(11+axis)
+        if axis:
+            # Reserve 48 + 8 + 48 units, but keep one digit height of padding.
+            c.option(4); c.text('Both'); c.emit(0xac); c.jump(FALSE,'height')
+            c.integer(104); c.emit(MUL); c.integer(48); c.emit(DIV)
+            c.label('height')
+        c.emit(SUB); c.save(15)
         for corner in far:
             c.option(6); c.text(corner); c.emit(0xac); c.jump(TRUE,'far'+key)
         c.local(12); c.jump(JUMP,'shift'+key)

@@ -26,6 +26,12 @@ SHAPES={
     '8':(TOP,UR,LR,BASE,LL,UL,MID),
     '9':(TOP,UR,LR,BASE,UL,MID),
     ':':((0,10,6,6),(0,28,6,6)),
+    # Label strokes share the clock's outline, scale and solid-backing option.
+    'C':((0,8,20,4),(0,8,4,28),(0,32,20,4)),
+    'G':((0,8,20,4),(0,8,4,28),(0,32,20,4),(16,21,4,15),(10,21,10,4)),
+    'a':((0,16,18,4),(14,16,4,20),(0,24,18,4),(0,24,4,12),(0,32,18,4)),
+    'm':((0,16,26,4),(0,16,4,20),(11,16,4,20),(22,16,4,20)),
+    'e':((0,16,18,4),(0,16,4,20),(0,24,18,4),(14,16,4,12),(0,32,18,4)),
     'A':((0,8,20,4),(0,8,4,28),(16,8,4,28),(0,20,20,4)),
     'P':((0,8,20,4),(0,8,4,28),(16,8,4,16),(0,20,20,4)),
     'M':((0,8,4,28),(20,8,4,28),(4,8,4,8),(16,8,4,8),
@@ -59,16 +65,42 @@ def build(Code,corners=False):
         p.integer(delta); p.emit(ADD); p.label(skip)
     p.save(2)
     p.prop('graphics'); p.call('clear',0,True)
-    enabled(p,5); p.jump(FALSE,'edge')
-    p.local(); p.local(2); p.emit(0x90); p.integer(0); p.local(2)
-    p.integer(48); p.integer(0); p.integer(0); p.call('rcBox',6,True)
-    p.jump(0x10,'face')
-    p.label('edge')
-    p.local(); p.local(1); p.local(2); p.emit(0x90)
-    p.integer(2); p.integer(0); p.call('rcLine',4,True)
-    p.label('face')
-    p.local(); p.local(1); p.local(2); p.emit(0x90)
-    p.integer(0); p.text('0xFFFFFF'); p.emit(0x74); p.call('rcLine',4,True)
+    # rcRow is the vertical offset in unscaled units. Align the time columns
+    # and colons, including the AM/PM suffix, independently of label width.
+    p.local(); p.integer(0); p.put('rcRow')
+    p.option(4); p.text('Both'); p.emit(0xac); p.jump(FALSE,'single')
+    p.local(1); p.text('|'); p.call('split',1); p.save(3)
+    p.local(2); p.integer(132); p.emit(ADD); p.save(2)
+
+    def row(key,labels,offset):
+        if offset:
+            p.local(); p.integer(offset); p.put('rcRow')
+        enabled(p,5); p.jump(FALSE,'edge'+key)
+        p.local(); p.local(2); p.emit(0x90); p.integer(offset); p.local(2)
+        p.integer(48); p.integer(0); p.integer(0); p.call('rcBox',6,True)
+        p.jump(0x10,'face'+key)
+        for pad,layer in ((2,'edge'),(0,'face')):
+            p.label(layer+key)
+            def ink():
+                p.integer(pad)
+                if pad:p.integer(0)
+                else:p.text('0xFFFFFF'); p.emit(0x74)
+            p.local()
+            if labels:p.local(3); p.get(key)
+            else:p.local(1)
+            p.local(2); p.emit(0x90)
+            if labels:p.integer(132); p.emit(ADD)
+            ink(); p.call('rcLine',4,True)
+            for letter,x in labels:
+                p.local(); p.text(letter); p.integer(x); p.local(2); p.emit(SUB)
+                ink(); p.call('rcGlyph',4,True)
+    row('0',[('P',56),('C',82),(':',108)],0)
+    p.local(3); p.get('1'); p.jump(FALSE,'place')
+    row('1',[('G',2),('a',28),('m',52),('e',84),(':',108)],56)
+    p.jump(0x10,'place')
+    p.label('single')
+    row('single',[],0)
+    p.label('place')
     if corners:
         p.local();p.local(2);p.call('rcPlace',1,True)
     p.ret()
@@ -102,7 +134,7 @@ def build(Code,corners=False):
         g.local(1); g.text(character); g.emit(0xac); g.jump(FALSE,character)
         for x,y,w,h in bars:
             g.local(); g.local(2); g.integer(x); g.emit(ADD)
-            g.integer(y+2); g.integer(w); g.integer(h)
+            g.integer(y+2); g.prop("rcRow"); g.emit(ADD); g.integer(w); g.integer(h)
             g.local(3); g.local(4); g.call('rcBox',6,True)
         g.ret(); g.label(character)
     g.ret()
@@ -123,4 +155,4 @@ def build(Code,corners=False):
             b.integer(origin); b.emit(ADD)
     b.call('drawRect',4,True)
     b.prop('graphics'); b.call('endFill',0,True); b.ret()
-    return [('rcPaint',p,1,3),('rcLine',line,4,5),('rcGlyph',g,4,5),('rcBox',b,6,7)]
+    return [('rcPaint',p,1,4),('rcLine',line,4,5),('rcGlyph',g,4,5),('rcBox',b,6,7)]

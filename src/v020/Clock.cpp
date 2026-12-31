@@ -164,8 +164,9 @@ void settings() {
     wchar_t source[32]{};
     GetPrivateProfileStringW(L"Clock",L"TimeSource",L"PC",source,32,ini);
     const bool planet=!_wcsicmp(source,L"Planet");
-    if(!planet && _wcsicmp(source,L"PC"))log("Unknown TimeSource, using PC");
-    const char* mode=planet ? "Planet" : "segments";
+    const bool both=!_wcsicmp(source,L"Both");
+    if(!planet && !both && _wcsicmp(source,L"PC"))log("Unknown TimeSource, using PC");
+    const char* mode=planet ? "Planet" : both ? "Both" : "segments";
 #ifdef RC_CORNERS
     if(!legacy) {
         const int dx=number(L"Clock",L"XOffset",0,-8192,8192);

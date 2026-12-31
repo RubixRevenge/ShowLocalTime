@@ -1,6 +1,6 @@
 # ShowLocalTime
 
-ShowLocalTime 1.1.0 displays either your PC time or the current planet’s local time on the HUD. SFSE registers the plugin as ShowLocalTime. The author is Rubix Engineering.
+ShowLocalTime 1.1.0 displays your PC time, the current planet’s local time, or both on the HUD. SFSE registers the plugin as ShowLocalTime. The author is Rubix Engineering.
 
 ## Player requirements
 
@@ -20,12 +20,18 @@ Set `TimeSource` under `[Clock]` in `Data/SFSE/Plugins/ShowLocalTime.ini` before
 
 - `TimeSource=PC` keeps the real-world clock. This is the default for existing INIs, including files without the setting.
 - `TimeSource=Planet` uses the local day shown in the Data Menu. The clock hides aboard ships, including landed ships, and when local data is unavailable. It never substitutes PC time or UT. Seconds follow HUD samples and may advance in steps.
+- `TimeSource=Both` stacks two labeled rows with aligned times. When planetary time is unavailable only the PC row remains.
 
-Both choices use the existing size, corner, offsets, 12/24-hour format, seconds and backing settings. Use one version at a time and preserve any personal INI changes when updating.
+```text
+  PC: 17:56
+Game: 09:30
+```
+
+All three choices use the existing size, corner, offsets, 12/24-hour format, seconds and backing settings. Use one version at a time and preserve any personal INI changes when updating.
 
 ### Functional acceptance for 1.1.0
 
-Planet mode awaits an in-game test. On foot, compare the HUD with the Data Menu's **local** time on two planets with different day lengths. Check again after waiting across midnight and after travel. Allow for time advancing while opening the menu. Check that boarding hides the clock and disembarking restores fresh local time. Then restart with PC mode and compare against Windows. Individual shop schedules are outside the clock's scope.
+The first Planet build passed an on-foot functional check. For Both, compare the PC row against Windows and confirm the two labels and rows remain legible. On foot, compare the HUD with the Data Menu's **local** time on two planets with different day lengths. Check again after waiting across midnight and after travel. Allow for time advancing while opening the menu. Check that boarding hides the Game row while PC time continues and disembarking restores fresh local time. Then restart with PC mode and compare against Windows. Individual shop schedules are outside the clock's scope.
 
 ## Package contents
 
