@@ -29,7 +29,7 @@ constexpr auto movieFile="ShowLocalTime020.swf";
 constexpr int anchor=0, topEdge=0;
 #endif
 #ifdef SCW_110
-constexpr auto expectedMarker="ShowLocalTime|0|0|24|segments|0|TR|0|0";
+constexpr auto expectedMarker="ShowLocalTime|0|0|24|Both|0|TR|0|0";
 constexpr auto customMarker="ShowLocalTime|1|1|37|segments|1";
 #elif defined(SCW_023)
 constexpr auto expectedMarker="ShowLocalTime|0|0|36|segments|0|TR|0|0";
@@ -152,6 +152,11 @@ int wmain(int argc,wchar_t** argv){
     write(L"TimeSource",L"bOtH");settings();
     assert(!strcmp(cfg.marker,"ShowLocalTime|0|1|36|Both|0|TR|0|0"));
     printf("BOTH %s\n",cfg.marker);
+    // Keep a separately configured PC fixture for full-day single-row checks.
+    write(L"TimeSource",L"PC");write(L"Size",L"24");write(L"ShowSeconds",L"0");settings();
+    assert(!strcmp(cfg.marker,"ShowLocalTime|0|0|24|segments|0|TR|0|0"));
+    printf("PC %s\n",cfg.marker);
+    write(L"Size",L"888");write(L"ShowSeconds",L"1");
     write(L"TimeSource",L"UTC");settings();
     assert(!strcmp(cfg.marker,"ShowLocalTime|0|1|36|segments|0|TR|0|0"));
     write(L"XOffset",L"-24");write(L"YOffset",L"+12");

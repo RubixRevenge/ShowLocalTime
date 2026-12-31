@@ -43,7 +43,7 @@ def check(vm,markers,default_size=36):
     small=new("ShowLocalTime|1|1|96|segments|0|BR|10|-10",host(400,1080))
     verify(small,"BR",96,3,10,-10,400,1080)
     # Default INI, a retained instance, a resize and an equal-time reattach.
-    obj=new(markers["LOADER"],host(1920,1080))
+    obj=new(markers["PC"],host(1920,1080))
     verify(obj,"TR",default_size,0,0,0,1920,1080)
     before=obj["clears"]
     host(3440,1440)

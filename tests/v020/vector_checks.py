@@ -71,7 +71,8 @@ def inspect(obj,now,mode,size=48,solid=False):
 def check(vm,markers,default_size=36):
     locale.setlocale(locale.LC_TIME,"C")
     suffix="|TR|0|0" if vm["corners"] else ""
-    assert markers=={"LOADER":f"ShowLocalTime|0|0|{default_size}|segments|0"+suffix,"OPTIONS":"ShowLocalTime|1|1|37|segments|1",
+    assert markers=={"LOADER":"ShowLocalTime|0|0|24|Both|0|TR|0|0",
+                     "PC":f"ShowLocalTime|0|0|{default_size}|segments|0"+suffix,"OPTIONS":"ShowLocalTime|1|1|37|segments|1",
                      "BOTH":"ShowLocalTime|0|1|36|Both|0|TR|0|0",
                      "PLANET":"ShowLocalTime|0|1|36|Planet|0|TR|0|0"}
     assert [kind for kind,_ in vm["tags"]]==[69,82,76,1,0]
@@ -119,7 +120,7 @@ def check(vm,markers,default_size=36):
 
     # Execute the entire emitted renderer and check the actual rectangle list.
     vm["now"]=(23,59,59)
-    obj=new(markers["LOADER"])
+    obj=new(markers["PC"])
     prior=obj["graphics"]
     distinct=set()
     for minute in range(1440):

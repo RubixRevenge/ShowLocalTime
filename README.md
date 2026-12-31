@@ -18,9 +18,9 @@ Edit ShowLocalTime.ini with Starfield closed. Players do not need Visual Studio,
 
 Set `TimeSource` under `[Clock]` in `Data/SFSE/Plugins/ShowLocalTime.ini` before launching Starfield.
 
-- `TimeSource=PC` keeps the real-world clock. This is the default for existing INIs, including files without the setting.
+- `TimeSource=PC` keeps the real-world clock. Older INIs without this setting continue to use PC time.
 - `TimeSource=Planet` uses the local day shown in the Data Menu. The clock hides aboard ships, including landed ships, and when local data is unavailable. It never substitutes PC time or UT. Seconds follow HUD samples and may advance in steps.
-- `TimeSource=Both` stacks two labeled rows with aligned times. When planetary time is unavailable only the PC row remains.
+- `TimeSource=Both` is the packaged default. It stacks two labeled rows with aligned times. When planetary time is unavailable only the PC row remains.
 
 ```text
   PC: 17:56
@@ -29,9 +29,9 @@ Game: 09:30
 
 All three choices use the existing size, corner, offsets, 12/24-hour format, seconds and backing settings. Use one version at a time and preserve any personal INI changes when updating.
 
-### Functional acceptance for 1.1.0
+### Verification for 1.1.0
 
-The first Planet build passed an on-foot functional check. For Both, compare the PC row against Windows and confirm the two labels and rows remain legible. On foot, compare the HUD with the Data Menu's **local** time on two planets with different day lengths. Check again after waiting across midnight and after travel. Allow for time advancing while opening the menu. Check that boarding hides the Game row while PC time continues and disembarking restores fresh local time. Then restart with PC mode and compare against Windows. Individual shop schedules are outside the clock's scope.
+Planet and Both passed in-game functional checks on the setup listed above. The offline suite also checks independent clock changes, unavailable planetary data, ship transitions, placement and 12/24-hour formatting. A clock reading does not guarantee that a particular shop is open.
 
 ## Package contents
 

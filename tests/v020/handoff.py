@@ -284,7 +284,7 @@ def run():
     if result.returncode or result.stderr:
         raise RuntimeError((result.returncode,result.stderr))
     markers=dict(line.split(" ",1) for line in result.stdout.splitlines() if not line.startswith("PASS"))
-    assert "PASS native host" in result.stdout and markers.keys()=={"LOADER","OPTIONS","PLANET","BOTH"}
+    assert "PASS native host" in result.stdout and markers.keys()=={"LOADER","OPTIONS","PLANET","BOTH","PC"}
     log=Path("synthetic.log").read_text(encoding="ascii")
     for message in ("SFSE host","Missing SFSE menu interface",f"Cannot read Data/Interface/{movie.name}",
                     "Clock SWF invalid","Cannot open Address Library","Address Library unreadable","Menu callback registered",
@@ -302,6 +302,7 @@ def run():
     assert meta["time_refs"]==[["ShowLocalTime.rcTick",key] for key in ("Date","getHours","getMinutes","getSeconds")]
     vm=e.decode(movie)
     check_planet(vm,markers["PLANET"])
+    check_both(vm,markers["LOADER"])
     check_both(vm,markers["BOTH"])
     if vm["vector"]:
         import vector_checks
